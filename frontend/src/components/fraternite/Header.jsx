@@ -1,0 +1,210 @@
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { 
+  Search, Menu, X, Radio, Tv, Play, Pause, Volume2, 
+  ChevronDown, Globe, User, Bell
+} from 'lucide-react';
+import { categories } from '../../data/fraterniteData';
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navItems = [
+    { name: 'Accueil', path: '/' },
+    { name: 'Actualités', path: '/actualites' },
+    { name: 'Radio', path: '/radio', icon: Radio },
+    { name: 'TV', path: '/tv', icon: Tv },
+    { name: 'Vidéos', path: '/videos' },
+    { name: 'Programmes', path: '/programmes' },
+    { name: 'Contact', path: '/contact' }
+  ];
+
+  return (
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      isScrolled ? 'bg-[#0a0a0f]/95 backdrop-blur-lg shadow-xl' : 'bg-transparent'
+    }`}>
+      {/* Top bar - Live Radio */}
+      <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between h-10">
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center gap-2 text-white hover:text-white/80 transition-colors group"
+            >
+              <span className="relative flex items-center justify-center w-6 h-6">
+                {isPlaying ? (
+                  <Pause className="w-4 h-4" />
+                ) : (
+                  <Play className="w-4 h-4 ml-0.5" />
+                )}
+                {isPlaying && (
+                  <span className="absolute inset-0 bg-white/30 rounded-full animate-ping" />
+                )}
+              </span>
+              <span className="text-sm font-semibold">Écouter en direct</span>
+              {isPlaying && (
+                <span className="flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
+                  <Volume2 className="w-3 h-3" />
+                  Le Grand Journal
+                </span>
+              )}
+            </button>
+            <div className="hidden md:flex items-center gap-4 text-white text-xs">
+              <button className="flex items-center gap-1 hover:text-white/80 transition-colors">
+                <Globe className="w-3.5 h-3.5" />
+                FR
+                <ChevronDown className="w-3 h-3" />
+              </button>
+              <Link to="/admin" className="flex items-center gap-1 hover:text-white/80 transition-colors">
+                <User className="w-3.5 h-3.5" />
+                Espace Admin
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main header */}
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="relative">
+                <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center transform group-hover:scale-105 transition-transform shadow-lg shadow-amber-500/25">
+                  <span className="text-white font-black text-lg">FM</span>
+                </div>
+                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-[#0a0a0f] flex items-center justify-center">
+                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                </div>
+              </div>
+              <div className="hidden sm:block">
+                <h1 className="text-white font-bold text-xl leading-tight">Fraternité</h1>
+                <p className="text-amber-500 text-xs font-medium -mt-0.5">MÉDIA</p>
+              </div>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-1">
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path;
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`px-4 py-2 text-sm font-medium rounded-lg flex items-center gap-1.5 transition-all duration-200 ${
+                      isActive 
+                        ? 'text-amber-500 bg-amber-500/10' 
+                        : 'text-white/80 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    {Icon && <Icon className="w-4 h-4" />}
+                    {item.name}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right side */}
+            <div className="flex items-center gap-2">
+              {/* Search */}
+              <div className="relative">
+                {isSearchOpen ? (
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center animate-in slide-in-from-right">
+                    <input
+                      type="text"
+                      placeholder="Rechercher..."
+                      className="w-48 md:w-64 px-4 py-2 pr-10 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder-white/50 focus:outline-none focus:border-amber-500 focus:bg-white/15"
+                      autoFocus
+                    />
+                    <button
+                      onClick={() => setIsSearchOpen(false)}
+                      className="absolute right-3 text-white/50 hover:text-white"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setIsSearchOpen(true)}
+                    className="p-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                  >
+                    <Search className="w-5 h-5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Notifications */}
+              <button className="p-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors relative">
+                <Bell className="w-5 h-5" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full" />
+              </button>
+
+              {/* Mobile menu button */}
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="lg:hidden p-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              >
+                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {isMenuOpen && (
+        <div className="lg:hidden bg-[#0a0a0f]/98 backdrop-blur-xl border-b border-white/10 animate-in slide-in-from-top">
+          <nav className="max-w-7xl mx-auto px-4 py-4">
+            <div className="space-y-1">
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path;
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
+                      isActive 
+                        ? 'text-amber-500 bg-amber-500/10' 
+                        : 'text-white/80 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    {Icon && <Icon className="w-5 h-5" />}
+                    {item.name}
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="mt-4 pt-4 border-t border-white/10">
+              <Link
+                to="/admin"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 text-amber-500 font-medium"
+              >
+                <User className="w-5 h-5" />
+                Espace Administration
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;
