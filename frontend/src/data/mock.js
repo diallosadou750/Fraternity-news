@@ -25,7 +25,7 @@ export const mainArticles = [
     title: "CAN 2025: sur le fil, le Mali concède un match nul frustrant contre la Zambie",
     category: "CAN 2025",
     categorySlug: "afrique-foot",
-    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600&h=340&fit=crop",
+    image: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&h=340&fit=crop",
     tag: "Résumé",
     date: "22 décembre 2025"
   },
@@ -34,7 +34,7 @@ export const mainArticles = [
     title: "Russie: un haut gradé de l'armée tué dans une explosion à Moscou",
     category: "Europe",
     categorySlug: "europe",
-    image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&h=340&fit=crop",
+    image: "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?w=600&h=340&fit=crop",
     date: "22 décembre 2025"
   },
   {
@@ -42,7 +42,7 @@ export const mainArticles = [
     title: "Ukraine: malgré les discussions de paix, la Russie poursuit ses incursions à la frontière nord",
     category: "Europe",
     categorySlug: "europe",
-    image: "https://images.unsplash.com/photo-1569017388730-020b5f80a004?w=600&h=340&fit=crop",
+    image: "https://images.unsplash.com/photo-1551799517-eb8f03cb5e6a?w=600&h=340&fit=crop",
     date: "22 décembre 2025"
   },
   {
@@ -58,7 +58,7 @@ export const mainArticles = [
     title: "Inde: Bangalore, la métropole à la croissance exponentielle au bord de l'explosion",
     category: "Asie-Pacifique",
     categorySlug: "asie-pacifique",
-    image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&h=340&fit=crop",
+    image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&h=340&fit=crop",
     date: "22 décembre 2025"
   },
   {
@@ -66,7 +66,7 @@ export const mainArticles = [
     title: "Conflit Cambodge-Thaïlande: l'Asean appelle à la «retenue maximale»",
     category: "Asie-Pacifique",
     categorySlug: "asie-pacifique",
-    image: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&h=340&fit=crop",
+    image: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&h=340&fit=crop",
     date: "22 décembre 2025"
   }
 ];
