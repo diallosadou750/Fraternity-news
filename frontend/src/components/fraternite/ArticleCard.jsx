@@ -88,7 +88,7 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
 
   if (variant === 'video') {
     return (
-      <Link to={`/video/${article.id}`} className={`group block ${className}`}>
+      <Link to={`/videos`} className={`group block ${className}`}>
         <div className="relative overflow-hidden rounded-xl mb-3">
           <img
             src={article.thumbnail || article.image}

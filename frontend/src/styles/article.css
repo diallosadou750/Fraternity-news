@@ -1,0 +1,72 @@
+/* Article body markdown styling */
+.article-body {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-body h2 {
+  color: #fff;
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+.article-body h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.article-body p {
+  margin-bottom: 1.25rem;
+}
+.article-body ul,
+.article-body ol {
+  margin: 1rem 0 1rem 1.5rem;
+  padding-left: 0.5rem;
+}
+.article-body li {
+  margin-bottom: 0.5rem;
+  list-style-position: outside;
+}
+.article-body ul li {
+  list-style-type: disc;
+}
+.article-body ol li {
+  list-style-type: decimal;
+}
+.article-body strong {
+  color: #f59e0b;
+  font-weight: 700;
+}
+.article-body blockquote {
+  border-left: 4px solid #f59e0b;
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.7);
+}
+.article-body code {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.article-body a {
+  color: #f59e0b;
+  text-decoration: underline;
+}
+.article-body a:hover {
+  color: #fbbf24;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

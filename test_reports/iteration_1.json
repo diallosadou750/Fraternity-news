@@ -1,0 +1,58 @@
+{
+  "summary": "Tested FraternitéMédia backend (32 pytest cases) and frontend (public pages + admin flows). Backend: 31/32 passed. Frontend: all public pages and admin CRUD flows loaded correctly with proper testids, RBAC enforced, protected routes redirect. One critical backend bug found: brute-force lockout does not work correctly.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/auth/login",
+        "issue": "Brute-force lockout is broken in TWO ways: (1) TYPE BUG - server.py line 205 stores `locked_until` as a float (epoch timestamp) but line 198 compares it with `_now()` which returns an ISO string. On the 6th failed login the comparison `float > str` raises TypeError → 500 Internal Server Error instead of HTTP 429. Verified via localhost:8001 (tries 1-5 = 401, tries 6-7 = 500). (2) PROXY IP BUG - identifier uses `request.client.host` which behind the kubernetes ingress is the proxy pod IP and rotates per request, so counts are split across multiple identifiers and threshold is never reached via the public URL (observed counts of 1,4,3 for the same email across different proxy IPs). Fix: store `locked_until` as ISO string (use `_now()` offset) OR convert both sides to the same type; and key the identifier by email only (or honor X-Forwarded-For) so lockout works behind proxies.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "GET /api/programs",
+        "issue": "Sorting is done in Python after Mongo fetch; acceptable at current seeded scale but should move to Mongo .sort() for scalability."
+      },
+      {
+        "endpoint": "POST /api/auth/login",
+        "issue": "login_attempts record is never cleaned up after successful login if the entry belongs to a different IP (because key includes IP). Combined with above bug, can leave stale docs."
+      },
+      {
+        "endpoint": "set_auth_cookies",
+        "issue": "Cookies set with secure=False, samesite='lax'. Works same-origin via ingress, but for production HTTPS should set secure=True and ideally samesite='none' for cross-origin API calls."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix brute-force lockout: (a) store locked_until as ISO string (e.g., (datetime.now(tz)+timedelta(seconds=900)).isoformat()) so it compares with _now(); (b) key identifier by email only (or honor X-Forwarded-For header) so lockout is effective behind the ingress proxy.",
+    "Consider hardening cookie flags for production (secure=True behind HTTPS)."
+  ],
+  "critical_code_review_comments": [
+    "server.py L198-L207 brute-force lockout is functionally broken (type mismatch + proxy-IP keying).",
+    "current_user defined in server.py duplicates logic already in auth_utils.get_current_user — DRY violation; consider consolidating.",
+    "Upload endpoint: content-type relied on client-supplied value; no server-side mime sniffing. Also file name not sanitized (storage_path uses uuid so safe, but original_filename is echoed back without sanitation).",
+    "auth_utils.set_auth_cookies uses secure=False — acceptable for preview env but must be env-driven for prod.",
+    "No rate limiting outside login; API endpoints could benefit from slowapi.",
+    "ROLE_RANK missing guard: require_role accepts min_role string that may be absent from dict → returns 99 → always 403. Works but silent."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/__init__.py"
+  ],
+  "success_rate": {"backend": "97%", "frontend": "100%"},
+  "test_credentials": "admin@fraternitemedia.com / Admin@2025! ; editor@fraternitemedia.com / Editor@2025! (verified working, bcrypt $2b$ hash)",
+  "seed_data_creation": "Backend seeds 8 articles, 7 categories, 7 programs, 6 videos, 2 users on startup (idempotent). Test TEST_Article/TEST_Show/TEST_Vid items are cleaned up within their respective tests.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test suite at /app/backend/tests/backend_test.py covers auth, RBAC, CRUD for articles/users/programs/videos, uploads, and brute-force. All frontend pages have data-testid attributes. Admin login page uses testids: login-email, login-password, login-submit. Admin layout uses admin-nav-{name} pattern. Editor cannot see admin-nav-utilisateurs link (RBAC confirmed). Protected routes redirect to /admin/login when unauthenticated. Article editor testids: article-title-input, article-excerpt-input, article-body-input, article-category-select, article-image-url, article-save-btn. The only failing test is test_brute_force_lockout — see RCA.",
+  "rca_of_the_issue": "Brute force lockout: server.py writes `locked_until` as `datetime.now(timezone.utc).timestamp() + 900` (a float like 1778260691.3) into MongoDB. On next failed login with count>=5, code does `if locked_until > _now():` where `_now()` returns an ISO 8601 string. In Python 3, comparing float vs str raises TypeError, which FastAPI turns into a 500 response. Reproduced: 5x POST /api/auth/login with wrong creds against localhost:8001 → 401; 6th & 7th → 500. Via public URL the issue is masked because kubernetes ingress rotates the upstream source IP, so the `{ip}:{email}` identifier is different each call and count never reaches 5. Fix: either (a) store ISO string: `locked_until = (datetime.now(tz)+timedelta(seconds=900)).isoformat()` and keep the string compare, or (b) store float epoch and compare against `datetime.now(tz).timestamp()`. Additionally, change identifier to email-only (or strip port + use X-Forwarded-For) for lockout to actually trigger in production."
+}

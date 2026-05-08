@@ -1,89 +1,607 @@
-from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
+load_dotenv()
+
+import os
+import uuid
+import logging
+from datetime import datetime, timezone
+from typing import List, Optional
+
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends, UploadFile, File, Header, Query
+from fastapi.responses import Response as FastApiResponse
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
-import os
-import logging
-from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
+from pydantic import BaseModel, Field, EmailStr
+
+from auth_utils import (
+    hash_password, verify_password, create_access_token, create_refresh_token,
+    decode_token, set_auth_cookies, clear_auth_cookies, extract_token,
+    require_role, ROLES,
+)
+from storage_utils import init_storage, put_object, get_object
+from seed_data import seed_all
+
+# Logging
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+logger = logging.getLogger(__name__)
+
+# MongoDB
+client = AsyncIOMotorClient(os.environ["MONGO_URL"])
+db = client[os.environ["DB_NAME"]]
+
+APP_NAME = os.environ.get("APP_NAME", "fraternitemedia")
+
+app = FastAPI(title="FraternitéMédia API")
+api = APIRouter(prefix="/api")
 
 
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
-
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
-# Create the main app without a prefix
-app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
+# =========================
+# Models
+# =========================
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+class UserPublic(BaseModel):
+    id: str
+    email: EmailStr
+    name: str
+    role: str
+    created_at: str
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
+class LoginIn(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class RegisterIn(BaseModel):
+    email: EmailStr
+    password: str
+    name: str
+
+
+class UserCreateIn(BaseModel):
+    email: EmailStr
+    password: str
+    name: str
+    role: str = "reader"
+
+
+class UserUpdateIn(BaseModel):
+    name: Optional[str] = None
+    role: Optional[str] = None
+    password: Optional[str] = None
+
+
+class CategoryIn(BaseModel):
+    slug: str
+    name: str
+    description: Optional[str] = ""
+
+
+class ArticleIn(BaseModel):
+    title: str
+    category_slug: str
+    excerpt: str
+    body: str
+    image: Optional[str] = ""
+    author: Optional[str] = "Rédaction"
+    tag: Optional[str] = None
+    tag_color: Optional[str] = None
+    featured: bool = False
+    published: bool = True
+    read_time: Optional[str] = "5 min"
+
+
+class ProgramIn(BaseModel):
+    title: str
+    type: str  # 'radio' or 'tv'
+    description: str
+    time_start: str
+    time_end: str
+    host: Optional[str] = ""
+    image: Optional[str] = ""
+    is_live: bool = False
+
+
+class VideoIn(BaseModel):
+    title: str
+    duration: str
+    views: int = 0
+    thumbnail: str
+    category: str
+    video_url: str
+
+
+# =========================
+# Auth dependency
+# =========================
+async def current_user(request: Request) -> dict:
+    token = extract_token(request)
+    if not token:
+        raise HTTPException(status_code=401, detail="Non authentifié")
+    try:
+        payload = decode_token(token)
+        if payload.get("type") != "access":
+            raise HTTPException(status_code=401, detail="Type de token invalide")
+        user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password_hash": 0})
+        if not user:
+            raise HTTPException(status_code=401, detail="Utilisateur introuvable")
+        return user
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=401, detail="Token invalide")
+
+
+def admin_required(user: dict = Depends(current_user)):
+    require_role(user, "admin")
+    return user
+
+
+def editor_required(user: dict = Depends(current_user)):
+    require_role(user, "editor")
+    return user
+
+
+# =========================
+# Health
+# =========================
+@api.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "FraternitéMédia API", "status": "ok"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api.get("/health")
+async def health():
+    return {"status": "healthy", "time": _now()}
 
-# Include the router in the main app
-app.include_router(api_router)
+
+# =========================
+# Auth routes
+# =========================
+@api.post("/auth/register")
+async def register(payload: RegisterIn, response: Response):
+    email = payload.email.lower().strip()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        raise HTTPException(status_code=400, detail="Email déjà utilisé")
+    user_id = str(uuid.uuid4())
+    user_doc = {
+        "id": user_id,
+        "email": email,
+        "password_hash": hash_password(payload.password),
+        "name": payload.name,
+        "role": "reader",
+        "created_at": _now(),
+    }
+    await db.users.insert_one(user_doc)
+    access = create_access_token(user_id, email, "reader")
+    refresh = create_refresh_token(user_id)
+    set_auth_cookies(response, access, refresh)
+    user_doc.pop("password_hash", None)
+    user_doc.pop("_id", None)
+    return user_doc
+
+
+@api.post("/auth/login")
+async def login(payload: LoginIn, response: Response, request: Request):
+    email = payload.email.lower().strip()
+    ip = request.client.host if request.client else "unknown"
+    identifier = f"{ip}:{email}"
+
+    # Brute force check
+    attempt = await db.login_attempts.find_one({"identifier": identifier})
+    if attempt and attempt.get("count", 0) >= 5:
+        locked_until = attempt.get("locked_until")
+        if locked_until and locked_until > _now():
+            raise HTTPException(status_code=429, detail="Trop de tentatives. Réessayez plus tard.")
+
+    user = await db.users.find_one({"email": email})
+    if not user or not verify_password(payload.password, user["password_hash"]):
+        await db.login_attempts.update_one(
+            {"identifier": identifier},
+            {"$inc": {"count": 1}, "$set": {"locked_until": (datetime.now(timezone.utc).timestamp() + 900)}},
+            upsert=True,
+        )
+        raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect")
+
+    await db.login_attempts.delete_one({"identifier": identifier})
+    access = create_access_token(user["id"], user["email"], user["role"])
+    refresh = create_refresh_token(user["id"])
+    set_auth_cookies(response, access, refresh)
+    return {
+        "id": user["id"],
+        "email": user["email"],
+        "name": user["name"],
+        "role": user["role"],
+        "created_at": user["created_at"],
+        "access_token": access,
+    }
+
+
+@api.post("/auth/logout")
+async def logout(response: Response):
+    clear_auth_cookies(response)
+    return {"ok": True}
+
+
+@api.get("/auth/me")
+async def me(user: dict = Depends(current_user)):
+    return user
+
+
+# =========================
+# Public: Categories
+# =========================
+@api.get("/categories")
+async def list_categories():
+    items = await db.categories.find({}, {"_id": 0}).to_list(100)
+    return items
+
+
+@api.post("/categories")
+async def create_category(payload: CategoryIn, _: dict = Depends(admin_required)):
+    existing = await db.categories.find_one({"slug": payload.slug})
+    if existing:
+        raise HTTPException(status_code=400, detail="Slug déjà utilisé")
+    doc = {"id": str(uuid.uuid4()), **payload.model_dump(), "created_at": _now()}
+    await db.categories.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+# =========================
+# Public: Articles
+# =========================
+@api.get("/articles")
+async def list_articles(category: Optional[str] = None, featured: Optional[bool] = None, limit: int = 50, q: Optional[str] = None):
+    query = {"published": True}
+    if category:
+        query["category_slug"] = category
+    if featured is not None:
+        query["featured"] = featured
+    if q:
+        query["$or"] = [
+            {"title": {"$regex": q, "$options": "i"}},
+            {"excerpt": {"$regex": q, "$options": "i"}},
+        ]
+    items = await db.articles.find(query, {"_id": 0}).sort("created_at", -1).to_list(limit)
+    return items
+
+
+@api.get("/articles/{article_id}")
+async def get_article(article_id: str):
+    art = await db.articles.find_one({"id": article_id, "published": True}, {"_id": 0})
+    if not art:
+        raise HTTPException(status_code=404, detail="Article introuvable")
+    await db.articles.update_one({"id": article_id}, {"$inc": {"views": 1}})
+    return art
+
+
+@api.post("/articles")
+async def create_article(payload: ArticleIn, user: dict = Depends(editor_required)):
+    doc = {
+        "id": str(uuid.uuid4()),
+        **payload.model_dump(),
+        "slug": payload.title.lower().replace(" ", "-")[:60],
+        "views": 0,
+        "author": payload.author or user["name"],
+        "created_at": _now(),
+        "updated_at": _now(),
+    }
+    await db.articles.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.put("/articles/{article_id}")
+async def update_article(article_id: str, payload: ArticleIn, _: dict = Depends(editor_required)):
+    update = payload.model_dump()
+    update["updated_at"] = _now()
+    result = await db.articles.update_one({"id": article_id}, {"$set": update})
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Article introuvable")
+    art = await db.articles.find_one({"id": article_id}, {"_id": 0})
+    return art
+
+
+@api.delete("/articles/{article_id}")
+async def delete_article(article_id: str, _: dict = Depends(editor_required)):
+    result = await db.articles.delete_one({"id": article_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Article introuvable")
+    return {"ok": True}
+
+
+@api.get("/admin/articles")
+async def admin_list_articles(_: dict = Depends(editor_required), limit: int = 200):
+    items = await db.articles.find({}, {"_id": 0}).sort("created_at", -1).to_list(limit)
+    return items
+
+
+# =========================
+# Public: Programs
+# =========================
+@api.get("/programs")
+async def list_programs(type_: Optional[str] = Query(None, alias="type")):
+    query = {}
+    if type_:
+        query["type"] = type_
+    items = await db.programs.find(query, {"_id": 0}).to_list(100)
+    items.sort(key=lambda p: p.get("time_start", ""))
+    return items
+
+
+@api.post("/programs")
+async def create_program(payload: ProgramIn, _: dict = Depends(editor_required)):
+    doc = {"id": str(uuid.uuid4()), **payload.model_dump(), "created_at": _now()}
+    await db.programs.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.put("/programs/{program_id}")
+async def update_program(program_id: str, payload: ProgramIn, _: dict = Depends(editor_required)):
+    result = await db.programs.update_one({"id": program_id}, {"$set": payload.model_dump()})
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Programme introuvable")
+    return await db.programs.find_one({"id": program_id}, {"_id": 0})
+
+
+@api.delete("/programs/{program_id}")
+async def delete_program(program_id: str, _: dict = Depends(editor_required)):
+    result = await db.programs.delete_one({"id": program_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Programme introuvable")
+    return {"ok": True}
+
+
+# =========================
+# Public: Videos
+# =========================
+@api.get("/videos")
+async def list_videos(category: Optional[str] = None, limit: int = 50):
+    query = {}
+    if category:
+        query["category"] = category
+    items = await db.videos.find(query, {"_id": 0}).sort("created_at", -1).to_list(limit)
+    return items
+
+
+@api.get("/videos/{video_id}")
+async def get_video(video_id: str):
+    v = await db.videos.find_one({"id": video_id}, {"_id": 0})
+    if not v:
+        raise HTTPException(status_code=404, detail="Vidéo introuvable")
+    return v
+
+
+@api.post("/videos")
+async def create_video(payload: VideoIn, _: dict = Depends(editor_required)):
+    doc = {"id": str(uuid.uuid4()), **payload.model_dump(), "created_at": _now()}
+    await db.videos.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.delete("/videos/{video_id}")
+async def delete_video(video_id: str, _: dict = Depends(editor_required)):
+    result = await db.videos.delete_one({"id": video_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Vidéo introuvable")
+    return {"ok": True}
+
+
+# =========================
+# Live streams config
+# =========================
+@api.get("/streams")
+async def get_streams():
+    config = await db.config.find_one({"key": "streams"}, {"_id": 0})
+    if not config:
+        return {
+            "radio": {
+                "url": "https://stream.radioparadise.com/aac-320",
+                "name": "Fraternité Radio",
+                "current_show": "Le Grand Journal",
+                "host": "Mariama Diallo",
+            },
+            "tv": {
+                "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+                "name": "Fraternité TV",
+                "current_show": "Débat Panafricain",
+                "is_live": True,
+            },
+        }
+    return config["value"]
+
+
+# =========================
+# Admin: Users
+# =========================
+@api.get("/users")
+async def list_users(_: dict = Depends(admin_required)):
+    users = await db.users.find({}, {"_id": 0, "password_hash": 0}).to_list(200)
+    return users
+
+
+@api.post("/users")
+async def create_user(payload: UserCreateIn, _: dict = Depends(admin_required)):
+    if payload.role not in ROLES:
+        raise HTTPException(status_code=400, detail="Rôle invalide")
+    email = payload.email.lower().strip()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        raise HTTPException(status_code=400, detail="Email déjà utilisé")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "email": email,
+        "password_hash": hash_password(payload.password),
+        "name": payload.name,
+        "role": payload.role,
+        "created_at": _now(),
+    }
+    await db.users.insert_one(doc)
+    doc.pop("password_hash", None)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.put("/users/{user_id}")
+async def update_user(user_id: str, payload: UserUpdateIn, _: dict = Depends(admin_required)):
+    update = {}
+    if payload.name:
+        update["name"] = payload.name
+    if payload.role:
+        if payload.role not in ROLES:
+            raise HTTPException(status_code=400, detail="Rôle invalide")
+        update["role"] = payload.role
+    if payload.password:
+        update["password_hash"] = hash_password(payload.password)
+    if not update:
+        raise HTTPException(status_code=400, detail="Rien à mettre à jour")
+    result = await db.users.update_one({"id": user_id}, {"$set": update})
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Utilisateur introuvable")
+    return await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
+
+
+@api.delete("/users/{user_id}")
+async def delete_user(user_id: str, admin: dict = Depends(admin_required)):
+    if user_id == admin["id"]:
+        raise HTTPException(status_code=400, detail="Impossible de se supprimer soi-même")
+    result = await db.users.delete_one({"id": user_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Utilisateur introuvable")
+    return {"ok": True}
+
+
+# =========================
+# Media uploads (object storage)
+# =========================
+@api.post("/uploads")
+async def upload_file(file: UploadFile = File(...), user: dict = Depends(editor_required)):
+    ext = file.filename.split(".")[-1].lower() if "." in (file.filename or "") else "bin"
+    file_id = str(uuid.uuid4())
+    path = f"{APP_NAME}/uploads/{user['id']}/{file_id}.{ext}"
+    data = await file.read()
+    if len(data) > 50 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Fichier trop volumineux (max 50MB)")
+    try:
+        result = put_object(path, data, file.content_type or "application/octet-stream")
+    except Exception as e:
+        logger.error(f"Upload failed: {e}")
+        raise HTTPException(status_code=500, detail="Échec de l'upload")
+    record = {
+        "id": file_id,
+        "storage_path": result["path"],
+        "original_filename": file.filename,
+        "content_type": file.content_type,
+        "size": result.get("size", len(data)),
+        "uploaded_by": user["id"],
+        "is_deleted": False,
+        "created_at": _now(),
+    }
+    await db.files.insert_one(record)
+    record.pop("_id", None)
+    record["url"] = f"/api/files/{file_id}"
+    return record
+
+
+@api.get("/files/{file_id}")
+async def download_file(file_id: str):
+    record = await db.files.find_one({"id": file_id, "is_deleted": False}, {"_id": 0})
+    if not record:
+        raise HTTPException(status_code=404, detail="Fichier introuvable")
+    try:
+        data, ct = get_object(record["storage_path"])
+    except Exception as e:
+        logger.error(f"Download failed: {e}")
+        raise HTTPException(status_code=500, detail="Échec du téléchargement")
+    return FastApiResponse(content=data, media_type=record.get("content_type") or ct)
+
+
+@api.get("/files")
+async def list_files(_: dict = Depends(editor_required)):
+    items = await db.files.find({"is_deleted": False}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    for f in items:
+        f["url"] = f"/api/files/{f['id']}"
+    return items
+
+
+@api.delete("/files/{file_id}")
+async def delete_file(file_id: str, _: dict = Depends(editor_required)):
+    result = await db.files.update_one({"id": file_id}, {"$set": {"is_deleted": True}})
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Fichier introuvable")
+    return {"ok": True}
+
+
+# =========================
+# Admin stats
+# =========================
+@api.get("/admin/stats")
+async def admin_stats(_: dict = Depends(editor_required)):
+    return {
+        "articles": await db.articles.count_documents({}),
+        "published": await db.articles.count_documents({"published": True}),
+        "users": await db.users.count_documents({}),
+        "programs": await db.programs.count_documents({}),
+        "videos": await db.videos.count_documents({}),
+        "files": await db.files.count_documents({"is_deleted": False}),
+    }
+
+
+# =========================
+# Wiring
+# =========================
+app.include_router(api)
+
+frontend_url = os.environ.get("FRONTEND_URL", "")
+allow_origins = [frontend_url] if frontend_url else ["*"]
+# Allow both with and without trailing slash, plus localhost for dev
+if frontend_url:
+    allow_origins.extend(["http://localhost:3000", "http://127.0.0.1:3000"])
 
 app.add_middleware(
     CORSMiddleware,
+    allow_origins=allow_origins,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+
+@app.on_event("startup")
+async def on_startup():
+    # Indexes
+    try:
+        await db.users.create_index("email", unique=True)
+        await db.users.create_index("id", unique=True)
+        await db.articles.create_index("id", unique=True)
+        await db.articles.create_index("category_slug")
+        await db.categories.create_index("slug", unique=True)
+        await db.programs.create_index("id", unique=True)
+        await db.videos.create_index("id", unique=True)
+        await db.files.create_index("id", unique=True)
+        await db.login_attempts.create_index("identifier", unique=True)
+    except Exception as e:
+        logger.warning(f"Index creation: {e}")
+    # Seed
+    try:
+        await seed_all(db)
+        logger.info("Seed complete")
+    except Exception as e:
+        logger.error(f"Seed failed: {e}")
+    # Storage
+    try:
+        init_storage()
+    except Exception as e:
+        logger.warning(f"Storage init: {e}")
+
 
 @app.on_event("shutdown")
-async def shutdown_db_client():
+async def on_shutdown():
     client.close()
