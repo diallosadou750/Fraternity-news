@@ -188,21 +188,22 @@ async def register(payload: RegisterIn, response: Response):
 @api.post("/auth/login")
 async def login(payload: LoginIn, response: Response, request: Request):
     email = payload.email.lower().strip()
-    ip = request.client.host if request.client else "unknown"
-    identifier = f"{ip}:{email}"
+    identifier = email  # email-only key, resilient behind proxy
 
     # Brute force check
     attempt = await db.login_attempts.find_one({"identifier": identifier})
     if attempt and attempt.get("count", 0) >= 5:
         locked_until = attempt.get("locked_until")
-        if locked_until and locked_until > _now():
+        if locked_until and isinstance(locked_until, str) and locked_until > _now():
             raise HTTPException(status_code=429, detail="Trop de tentatives. Réessayez plus tard.")
 
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(payload.password, user["password_hash"]):
+        from datetime import timedelta as _td
+        lock_iso = (datetime.now(timezone.utc) + _td(seconds=900)).isoformat()
         await db.login_attempts.update_one(
             {"identifier": identifier},
-            {"$inc": {"count": 1}, "$set": {"locked_until": (datetime.now(timezone.utc).timestamp() + 900)}},
+            {"$inc": {"count": 1}, "$set": {"locked_until": lock_iso}},
             upsert=True,
         )
         raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect")
