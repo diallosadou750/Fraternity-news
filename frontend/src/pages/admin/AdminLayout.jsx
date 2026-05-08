@@ -38,6 +38,7 @@ const AdminLayout = () => {
 
   if (user?.role === "admin") {
     navItems.push({ to: "/admin/newsletter", icon: Send, label: "Newsletter" });
+    navItems.push({ to: "/admin/security", icon: Shield, label: "Sécurité" });
     navItems.push({ to: "/admin/users", icon: Users, label: "Utilisateurs" });
   }
 

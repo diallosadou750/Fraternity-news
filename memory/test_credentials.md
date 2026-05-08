@@ -1,22 +1,29 @@
-# Test Credentials - FraternitéMédia
+# Test Credentials - Radio Fraternité FM Mamou
 
-## Admin Account
-- **Email**: admin@fraternitemedia.com
-- **Password**: Admin@2025!
-- **Role**: admin
+## ⚠️ IMPORTANT : Ne partagez jamais ce fichier
 
-## Editor Account
-- **Email**: editor@fraternitemedia.com
-- **Password**: Editor@2025!
-- **Role**: editor
+## Admin Account (niveau max)
+- **Email** : admin@fraternitemedia.com
+- **Password** : `!Aue!02!UgjiQhRznNvDbRcN`
+- **Role** : admin (accès à tout, gestion utilisateurs, logs de sécurité)
 
-## Auth Endpoints
-- POST /api/auth/register
-- POST /api/auth/login
-- POST /api/auth/logout
-- GET /api/auth/me
+## Editor Account (rédaction)
+- **Email** : editor@fraternitemedia.com
+- **Password** : `483_#zJmvae*L&CrK3qkwpBz`
+- **Role** : editor (publication articles, gestion médias/programmes/vidéos)
 
-## Login Flow
-1. POST /api/auth/login with {email, password}
-2. Cookie `access_token` is set + token returned in JSON
-3. Frontend uses withCredentials and stores token in localStorage as fallback
+## URLs d'accès
+- Login admin : `/admin/login` (lien masqué du site public)
+- Dashboard : `/admin`
+- Journal de sécurité : `/admin/security` (admin uniquement)
+
+## Sécurité en place
+- Bcrypt hashing (coût 12)
+- JWT 24h access + 7j refresh (cookies httpOnly + Bearer fallback)
+- Brute force : 5 essais / 15 min blocage
+- Journal de connexions : toutes tentatives (succès/échec/bloqué) tracées
+- Liens admin masqués du site public
+
+## À venir (phase 2)
+- 2FA WhatsApp (nécessite Twilio Account SID + Auth Token + from number)
+- IP whitelist optionnelle

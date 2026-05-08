@@ -88,10 +88,6 @@ const Header = () => {
                 FR
                 <ChevronDown className="w-3 h-3" />
               </button>
-              <Link to="/admin" className="flex items-center gap-1 hover:text-white/80 transition-colors">
-                <User className="w-3.5 h-3.5" />
-                Espace Admin
-              </Link>
             </div>
           </div>
         </div>

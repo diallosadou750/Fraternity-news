@@ -189,12 +189,23 @@ async def register(payload: RegisterIn, response: Response):
 async def login(payload: LoginIn, response: Response, request: Request):
     email = payload.email.lower().strip()
     identifier = email  # email-only key, resilient behind proxy
+    ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    user_agent = request.headers.get("user-agent", "")[:200]
 
     # Brute force check
     attempt = await db.login_attempts.find_one({"identifier": identifier})
     if attempt and attempt.get("count", 0) >= 5:
         locked_until = attempt.get("locked_until")
         if locked_until and isinstance(locked_until, str) and locked_until > _now():
+            await db.login_logs.insert_one({
+                "id": str(uuid.uuid4()),
+                "email": email,
+                "ip": ip,
+                "user_agent": user_agent,
+                "success": False,
+                "reason": "locked",
+                "created_at": _now(),
+            })
             raise HTTPException(status_code=429, detail="Trop de tentatives. Réessayez plus tard.")
 
     user = await db.users.find_one({"email": email})
@@ -206,9 +217,27 @@ async def login(payload: LoginIn, response: Response, request: Request):
             {"$inc": {"count": 1}, "$set": {"locked_until": lock_iso}},
             upsert=True,
         )
+        await db.login_logs.insert_one({
+            "id": str(uuid.uuid4()),
+            "email": email,
+            "ip": ip,
+            "user_agent": user_agent,
+            "success": False,
+            "reason": "bad_credentials",
+            "created_at": _now(),
+        })
         raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect")
 
     await db.login_attempts.delete_one({"identifier": identifier})
+    await db.login_logs.insert_one({
+        "id": str(uuid.uuid4()),
+        "email": email,
+        "ip": ip,
+        "user_agent": user_agent,
+        "success": True,
+        "reason": "ok",
+        "created_at": _now(),
+    })
     access = create_access_token(user["id"], user["email"], user["role"])
     refresh = create_refresh_token(user["id"])
     set_auth_cookies(response, access, refresh)
@@ -855,6 +884,15 @@ async def rss_feed():
 # =========================
 # Enhanced admin stats
 # =========================
+# =========================
+# Admin: login logs & detailed stats
+# =========================
+@api.get("/admin/login-logs")
+async def admin_login_logs(limit: int = 100, _: dict = Depends(admin_required)):
+    items = await db.login_logs.find({}, {"_id": 0}).sort("created_at", -1).to_list(limit)
+    return items
+
+
 @api.get("/admin/stats/detailed")
 async def admin_stats_detailed(_: dict = Depends(editor_required)):
     total_views = 0

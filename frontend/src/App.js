@@ -31,6 +31,7 @@ import MediaAdminPage from "./pages/admin/MediaAdminPage";
 import MessagesAdminPage from "./pages/admin/MessagesAdminPage";
 import NewsletterAdminPage from "./pages/admin/NewsletterAdminPage";
 import BreakingAdminPage from "./pages/admin/BreakingAdminPage";
+import LoginLogsPage from "./pages/admin/LoginLogsPage";
 
 const ProtectedRoute = ({ children, minRole = "editor" }) => {
   const { user, ready } = useAuth();
@@ -96,6 +97,14 @@ function App() {
                   element={
                     <ProtectedRoute minRole="admin">
                       <NewsletterAdminPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="security"
+                  element={
+                    <ProtectedRoute minRole="admin">
+                      <LoginLogsPage />
                     </ProtectedRoute>
                   }
                 />

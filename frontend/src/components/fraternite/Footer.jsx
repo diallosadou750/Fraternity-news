@@ -158,7 +158,7 @@ const Footer = () => {
             })}
           </div>
         </div>
-        <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-4 text-center md:text-left">
+        <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-4 text-center md:text-left">
           <a
             href="/api/rss"
             target="_blank"
@@ -169,9 +169,6 @@ const Footer = () => {
           </a>
           <Link to="/favoris" className="text-white/50 hover:text-amber-500 text-xs transition-colors">
             ❤ Mes favoris
-          </Link>
-          <Link to="/admin/login" className="text-white/50 hover:text-amber-500 text-xs transition-colors">
-            🔐 Espace Admin
           </Link>
         </div>
 
