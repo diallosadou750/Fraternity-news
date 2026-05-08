@@ -25,9 +25,10 @@ const Header = () => {
     { name: 'Accueil', path: '/' },
     { name: 'Actualités', path: '/actualites' },
     { name: 'Radio', path: '/radio', icon: Radio },
-    { name: 'TV', path: '/tv', icon: Tv },
-    { name: 'Vidéos', path: '/videos' },
     { name: 'Programmes', path: '/programmes' },
+    { name: 'Équipe', path: '/equipe' },
+    { name: 'Sponsors', path: '/sponsors' },
+    { name: 'Dons', path: '/dons' },
     { name: 'Contact', path: '/contact' }
   ];
 
@@ -53,7 +54,7 @@ const Header = () => {
                   <span className="absolute inset-0 bg-white/30 rounded-full animate-ping" />
                 )}
               </span>
-              <span className="text-sm font-semibold">Écouter en direct</span>
+              <span className="text-sm font-semibold">Écouter en direct · 94.9 FM</span>
               {isPlaying && (
                 <span className="flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
                   <Volume2 className="w-3 h-3" />
@@ -91,8 +92,8 @@ const Header = () => {
                 </div>
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-white font-bold text-xl leading-tight">Fraternité</h1>
-                <p className="text-amber-500 text-xs font-medium -mt-0.5">MÉDIA</p>
+                <h1 className="text-white font-bold text-xl leading-tight">Fraternité FM</h1>
+                <p className="text-amber-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
               </div>
             </Link>
 

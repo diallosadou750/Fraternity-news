@@ -250,43 +250,40 @@ export const liveStreams = {
 };
 
 export const footerData = {
-  about: "FraternitéMédia est votre source d'information panafricaine. Nous connectons les peuples à travers une information fiable, engagée et proche des réalités du continent.",
+  about: "Radio Fraternité FM Mamou, 94.9 MHz — Radio communautaire guinéenne émettant depuis Mamou. Information, éducation et divertissement au service des auditeurs de Guinée et de la diaspora.",
   sections: [
     {
       title: "Navigation",
       links: [
         { name: "Accueil", url: "/" },
         { name: "Actualités", url: "/actualites" },
-        { name: "Radio", url: "/radio" },
-        { name: "TV", url: "/tv" },
-        { name: "Vidéos", url: "/videos" }
+        { name: "Radio en direct", url: "/radio" },
+        { name: "Programmes", url: "/programmes" },
+        { name: "Équipe", url: "/equipe" }
       ]
     },
     {
-      title: "Rubriques",
+      title: "Engagement",
       links: [
-        { name: "Politique", url: "/category/politique" },
-        { name: "Économie", url: "/category/economie" },
-        { name: "Culture", url: "/category/culture" },
-        { name: "Sports", url: "/category/sports" }
-      ]
-    },
-    {
-      title: "À propos",
-      links: [
-        { name: "Qui sommes-nous", url: "/about" },
+        { name: "Sponsors & Partenaires", url: "/sponsors" },
+        { name: "Faire un don", url: "/dons" },
         { name: "Contact", url: "/contact" },
-        { name: "Carrières", url: "/careers" },
-        { name: "Mentions légales", url: "/legal" }
+        { name: "À propos", url: "/equipe" }
+      ]
+    },
+    {
+      title: "Suivez-nous",
+      links: [
+        { name: "WhatsApp direct", url: "https://wa.me/224629020259" },
+        { name: "Facebook", url: "#" },
+        { name: "YouTube", url: "#" }
       ]
     }
   ],
   social: [
     { name: "Facebook", url: "#" },
-    { name: "Twitter", url: "#" },
     { name: "YouTube", url: "#" },
-    { name: "Instagram", url: "#" },
-    { name: "LinkedIn", url: "#" }
+    { name: "WhatsApp", url: "https://wa.me/224629020259" }
   ]
 };
 

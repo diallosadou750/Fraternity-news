@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Header from "../../components/fraternite/Header";
 import Footer from "../../components/fraternite/Footer";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle, Facebook, Youtube } from "lucide-react";
 import { toast } from "sonner";
 
 const ContactPage = () => {
@@ -9,7 +9,11 @@ const ContactPage = () => {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    toast.success("Message envoyé ! Nous vous répondrons rapidement.");
+    const text = encodeURIComponent(
+      `Bonjour Fraternité FM,\n\nNom: ${form.name}\nEmail: ${form.email}\nSujet: ${form.subject}\n\n${form.message}`
+    );
+    window.open(`https://wa.me/224629020259?text=${text}`, "_blank");
+    toast.success("Redirection vers WhatsApp...");
     setForm({ name: "", email: "", subject: "", message: "" });
   };
 
@@ -19,55 +23,95 @@ const ContactPage = () => {
       <div className="h-[104px]" />
 
       <main className="py-8">
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="max-w-6xl mx-auto px-4">
           <div className="mb-8">
             <h1 className="text-4xl font-bold text-white flex items-center gap-3">
               <span className="w-2 h-10 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
               Contact
             </h1>
             <p className="text-white/60 mt-2 text-lg">
-              Une question, une suggestion ou un sujet à nous proposer ?
+              Une question, un sujet à proposer, un partenariat ? Écrivez-nous.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Contact info */}
             <div className="space-y-4">
+              <a
+                href="https://wa.me/224629020259"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="whatsapp-1"
+                className="block bg-gradient-to-br from-green-600/20 to-green-800/10 border border-green-500/30 hover:border-green-500 rounded-2xl p-5 transition-colors"
+              >
+                <MessageCircle className="w-6 h-6 text-green-400 mb-3" />
+                <h3 className="text-white font-bold mb-1">WhatsApp direct</h3>
+                <p className="text-white/70 text-sm">+224 629 020 259</p>
+                <p className="text-green-400 text-xs mt-2">Cliquez pour discuter →</p>
+              </a>
+
+              <a
+                href="https://wa.me/224610532824"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="whatsapp-2"
+                className="block bg-gradient-to-br from-green-600/20 to-green-800/10 border border-green-500/30 hover:border-green-500 rounded-2xl p-5 transition-colors"
+              >
+                <MessageCircle className="w-6 h-6 text-green-400 mb-3" />
+                <h3 className="text-white font-bold mb-1">WhatsApp Rédaction</h3>
+                <p className="text-white/70 text-sm">+224 610 532 824</p>
+                <p className="text-green-400 text-xs mt-2">Cliquez pour discuter →</p>
+              </a>
+
               <div className="bg-white/5 rounded-2xl p-5">
                 <Mail className="w-6 h-6 text-amber-500 mb-3" />
                 <h3 className="text-white font-bold mb-1">Email</h3>
                 <a
-                  href="mailto:contact@fraternitemedia.com"
-                  className="text-white/60 hover:text-amber-500 text-sm transition-colors"
+                  href="mailto:contact@fraternitefm-mamou.com"
+                  className="text-white/60 hover:text-amber-500 text-sm transition-colors break-all"
                 >
-                  contact@fraternitemedia.com
+                  contact@fraternitefm-mamou.com
                 </a>
               </div>
-              <div className="bg-white/5 rounded-2xl p-5">
-                <Phone className="w-6 h-6 text-amber-500 mb-3" />
-                <h3 className="text-white font-bold mb-1">Téléphone</h3>
-                <a
-                  href="tel:+221338001234"
-                  className="text-white/60 hover:text-amber-500 text-sm transition-colors"
-                >
-                  +221 33 800 12 34
-                </a>
-              </div>
+
               <div className="bg-white/5 rounded-2xl p-5">
                 <MapPin className="w-6 h-6 text-amber-500 mb-3" />
-                <h3 className="text-white font-bold mb-1">Adresse</h3>
+                <h3 className="text-white font-bold mb-1">Studios</h3>
                 <p className="text-white/60 text-sm">
-                  Avenue Cheikh Anta Diop
+                  Mamou, Moyenne-Guinée
                   <br />
-                  Dakar, Sénégal
+                  République de Guinée
                 </p>
+              </div>
+
+              <div className="flex gap-2">
+                <a
+                  href="#"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors"
+                >
+                  <Facebook className="w-4 h-4" />
+                  Facebook
+                </a>
+                <a
+                  href="#"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl transition-colors"
+                >
+                  <Youtube className="w-4 h-4" />
+                  YouTube
+                </a>
               </div>
             </div>
 
+            {/* Form */}
             <form
               onSubmit={onSubmit}
               className="lg:col-span-2 bg-white/5 rounded-2xl p-8 space-y-4"
               data-testid="contact-form"
             >
+              <p className="text-white/60 text-sm">
+                Votre message sera envoyé directement à notre WhatsApp de
+                rédaction. Réponse rapide garantie.
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   required
@@ -107,10 +151,10 @@ const ContactPage = () => {
               <button
                 type="submit"
                 data-testid="contact-submit"
-                className="flex items-center gap-2 px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors"
               >
-                <Send className="w-4 h-4" />
-                Envoyer
+                <MessageCircle className="w-4 h-4" />
+                Envoyer via WhatsApp
               </button>
             </form>
           </div>

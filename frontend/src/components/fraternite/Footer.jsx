@@ -46,25 +46,29 @@ const Footer = () => {
                 <span className="text-white font-black text-lg">FM</span>
               </div>
               <div>
-                <h1 className="text-white font-bold text-xl">Fraternité</h1>
-                <p className="text-amber-500 text-xs font-medium -mt-0.5">MÉDIA</p>
+                <h1 className="text-white font-bold text-xl">Fraternité FM</h1>
+                <p className="text-amber-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
               </div>
             </Link>
             <p className="text-white/60 leading-relaxed mb-6">
-              {footerData.about}
+              Radio communautaire émettant depuis Mamou, République de Guinée. Nous informons, éduquons et divertissons nos auditeurs 24h/24 sur 94.9 MHz et en streaming.
             </p>
             <div className="space-y-3 text-white/60">
-              <a href="mailto:contact@fraternitemedia.com" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
+              <a href="mailto:contact@fraternitefm-mamou.com" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
                 <Mail className="w-4 h-4" />
-                contact@fraternitemedia.com
+                contact@fraternitefm-mamou.com
               </a>
-              <a href="tel:+221338001234" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
+              <a href="https://wa.me/224629020259" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
                 <Phone className="w-4 h-4" />
-                +221 33 800 12 34
+                +224 629 020 259
+              </a>
+              <a href="https://wa.me/224610532824" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
+                <Phone className="w-4 h-4" />
+                +224 610 532 824
               </a>
               <p className="flex items-center gap-3">
                 <MapPin className="w-4 h-4" />
-                Dakar, Sénégal
+                Mamou, République de Guinée
               </p>
             </div>
           </div>
@@ -131,7 +135,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-white/40 text-sm">
-            <p>© 2025 FraternitéMédia. Tous droits réservés.</p>
+            <p>© 2026 Radio Fraternité FM Mamou · 94.9 MHz · Tous droits réservés.</p>
             <div className="flex items-center gap-6">
               <Link to="/privacy" className="hover:text-white transition-colors">Confidentialité</Link>
               <Link to="/terms" className="hover:text-white transition-colors">Conditions</Link>

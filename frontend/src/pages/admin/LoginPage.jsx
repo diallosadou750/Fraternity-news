@@ -38,8 +38,8 @@ const LoginPage = () => {
             <span className="text-white font-black text-xl">FM</span>
           </div>
           <div>
-            <h1 className="text-white font-bold text-2xl">Fraternité</h1>
-            <p className="text-amber-500 text-sm font-medium -mt-1">MÉDIA</p>
+            <h1 className="text-white font-bold text-2xl">Fraternité FM</h1>
+            <p className="text-amber-500 text-sm font-medium -mt-1">MAMOU · 94.9 MHz</p>
           </div>
         </Link>
 

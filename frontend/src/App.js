@@ -12,6 +12,9 @@ import TVPage from "./pages/fraternite/TVPage";
 import VideosPage from "./pages/fraternite/VideosPage";
 import ProgrammesPage from "./pages/fraternite/ProgrammesPage";
 import ContactPage from "./pages/fraternite/ContactPage";
+import EquipePage from "./pages/fraternite/EquipePage";
+import SponsorsPage from "./pages/fraternite/SponsorsPage";
+import DonsPage from "./pages/fraternite/DonsPage";
 
 import LoginPage from "./pages/admin/LoginPage";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -56,6 +59,9 @@ function App() {
             <Route path="/tv" element={<TVPage />} />
             <Route path="/videos" element={<VideosPage />} />
             <Route path="/programmes" element={<ProgrammesPage />} />
+            <Route path="/equipe" element={<EquipePage />} />
+            <Route path="/sponsors" element={<SponsorsPage />} />
+            <Route path="/dons" element={<DonsPage />} />
             <Route path="/contact" element={<ContactPage />} />
 
             {/* Admin */}

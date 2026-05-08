@@ -156,11 +156,11 @@ const HomePage = () => {
         <section className="py-16 bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Restez connecté avec l'Afrique
+              Radio Fraternité FM Mamou · 94.9 MHz
             </h2>
             <p className="text-white/70 text-lg mb-8">
-              FraternitéMédia vous accompagne 24h/24 avec une information
-              fiable et engagée.
+              La voix de la Moyenne-Guinée, 24h/24 sur 94.9 MHz et en streaming
+              partout dans le monde.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
@@ -169,15 +169,14 @@ const HomePage = () => {
                 className="flex items-center gap-2 px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
               >
                 <Play className="w-5 h-5" fill="white" />
-                Écouter la Radio
+                Écouter en direct
               </Link>
               <Link
-                to="/tv"
-                data-testid="cta-tv-btn"
+                to="/dons"
+                data-testid="cta-dons-btn"
                 className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-colors"
               >
-                <Play className="w-5 h-5" />
-                Regarder la TV
+                ❤ Faire un don
               </Link>
             </div>
           </div>
