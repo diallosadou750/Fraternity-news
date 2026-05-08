@@ -62,6 +62,20 @@
   color: #fbbf24;
 }
 
+/* Marquee / ticker animation */
+@keyframes fm-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.fm-marquee {
+  display: inline-block;
+  animation: fm-marquee-scroll 45s linear infinite;
+  padding-left: 100%;
+}
+.fm-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Hide scrollbar utility */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;

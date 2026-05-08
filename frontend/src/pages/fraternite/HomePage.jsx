@@ -51,8 +51,6 @@ const HomePage = () => {
       <Header />
       <div className="h-[104px]" />
 
-      {breakingNews.length > 0 && <BreakingNewsTicker items={breakingNews} />}
-
       <main>
         <section className="py-8">
           <div className="max-w-7xl mx-auto px-4">

@@ -7,6 +7,7 @@ import {
 import { categories } from '../../data/fraterniteData';
 import { useAudioPlayer } from '../../contexts/AudioPlayerContext';
 import { api } from '../../lib/api';
+import HeaderFlashTicker from './HeaderFlashTicker';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -59,10 +60,11 @@ const Header = () => {
       {/* Top bar - Live Radio */}
       <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between h-10">
+          <div className="flex items-center gap-3 h-10">
             <button 
               onClick={toggleRadio}
-              className="flex items-center gap-2 text-white hover:text-white/80 transition-colors group"
+              className="flex items-center gap-2 text-white hover:text-white/80 transition-colors group flex-shrink-0"
+              data-testid="header-listen-btn"
             >
               <span className="relative flex items-center justify-center w-6 h-6">
                 {radioActive ? (
@@ -74,15 +76,22 @@ const Header = () => {
                   <span className="absolute inset-0 bg-white/30 rounded-full animate-ping" />
                 )}
               </span>
-              <span className="text-sm font-semibold">Écouter Fraternité Médias · 94.9 FM</span>
+              <span className="text-sm font-semibold whitespace-nowrap">Écouter · 94.9 FM</span>
               {radioActive && (
-                <span className="hidden sm:flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
+                <span className="hidden sm:flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full whitespace-nowrap">
                   <Volume2 className="w-3 h-3" />
                   En direct
                 </span>
               )}
             </button>
-            <div className="hidden md:flex items-center gap-4 text-white text-xs">
+
+            {/* Separator */}
+            <span className="hidden md:block w-px h-5 bg-white/30 flex-shrink-0" />
+
+            {/* Flash info ticker — occupies remaining space */}
+            <HeaderFlashTicker />
+
+            <div className="hidden md:flex items-center gap-4 text-white text-xs flex-shrink-0">
               <button className="flex items-center gap-1 hover:text-white/80 transition-colors">
                 <Globe className="w-3.5 h-3.5" />
                 FR
