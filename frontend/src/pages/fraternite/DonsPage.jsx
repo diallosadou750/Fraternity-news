@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../components/fraternite/Header";
 import Footer from "../../components/fraternite/Footer";
-import { Heart, Copy, MessageCircle, Smartphone } from "lucide-react";
+import { Heart, Copy, MessageCircle, Smartphone, CreditCard, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { api, formatApiError } from "../../lib/api";
 
 const operators = [
   {
@@ -40,13 +41,38 @@ const amounts = [10000, 25000, 50000, 100000, 250000, 500000];
 const DonsPage = () => {
   const [selected, setSelected] = useState(null);
   const [amount, setAmount] = useState(25000);
+  const [stripeLoading, setStripeLoading] = useState(false);
+  const [stripeName, setStripeName] = useState("");
+  const [stripeEur, setStripeEur] = useState(20);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("success")) toast.success("Merci pour votre don ! Un reçu vous sera envoyé par email.");
+    if (params.get("canceled")) toast.info("Don annulé. Vous pouvez réessayer quand vous voulez.");
+  }, []);
 
   const copy = (text) => {
     navigator.clipboard.writeText(text);
     toast.success("Copié !");
   };
 
+  const donateStripe = async () => {
+    if (stripeEur < 1) return toast.error("Minimum 1 €");
+    setStripeLoading(true);
+    try {
+      const { data } = await api.post("/donations/stripe/checkout", {
+        amount_eur: Number(stripeEur),
+        name: stripeName || "Donateur anonyme",
+      });
+      window.location.href = data.url;
+    } catch (e) {
+      toast.error(formatApiError(e.response?.data?.detail) || e.message);
+      setStripeLoading(false);
+    }
+  };
+
   return (
+    <>
     <div className="min-h-screen bg-[#0a0a0f]" data-testid="dons-page">
       <Header />
       <div className="h-[104px]" />
@@ -219,6 +245,82 @@ const DonsPage = () => {
         </div>
       </section>
 
+      {/* Stripe for diaspora */}
+      <section className="py-16 bg-gradient-to-br from-blue-900/20 to-indigo-900/10 border-y border-blue-500/20">
+        <div className="max-w-3xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <CreditCard className="w-12 h-12 text-blue-400 mx-auto mb-4" />
+            <h2 className="text-3xl font-bold text-white mb-2">
+              Donner par carte bancaire
+            </h2>
+            <p className="text-white/70">
+              Diaspora, amis et partenaires internationaux : soutenez-nous en
+              euros via paiement sécurisé Stripe.
+            </p>
+          </div>
+
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Votre nom (optionnel)</label>
+              <input
+                value={stripeName}
+                onChange={(e) => setStripeName(e.target.value)}
+                placeholder="Ex: Mamadou Diallo (Paris)"
+                data-testid="stripe-name"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-white/70 text-sm mb-2">Montant (EUR)</label>
+              <div className="grid grid-cols-4 gap-2 mb-3">
+                {[5, 10, 25, 50, 100, 200, 500, 1000].map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setStripeEur(v)}
+                    className={`py-2 rounded-lg font-bold text-sm transition-all ${
+                      stripeEur === v
+                        ? "bg-blue-500 text-white"
+                        : "bg-white/5 text-white/70 hover:bg-white/10"
+                    }`}
+                  >
+                    {v} €
+                  </button>
+                ))}
+              </div>
+              <input
+                type="number"
+                min="1"
+                value={stripeEur}
+                onChange={(e) => setStripeEur(Number(e.target.value))}
+                data-testid="stripe-amount"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-blue-500 font-bold text-lg"
+              />
+            </div>
+            <button
+              onClick={donateStripe}
+              disabled={stripeLoading || stripeEur < 1}
+              data-testid="stripe-checkout"
+              className="w-full flex items-center justify-center gap-2 py-4 bg-gradient-to-r from-blue-500 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/30 text-white font-bold rounded-xl transition-all disabled:opacity-60"
+            >
+              {stripeLoading ? (
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <>
+                  <CreditCard className="w-5 h-5" />
+                  Payer {stripeEur} € par carte
+                </>
+              )}
+            </button>
+            <div className="flex items-center gap-2 text-white/50 text-xs justify-center">
+              <CheckCircle2 className="w-3 h-3" />
+              Paiement 100% sécurisé via Stripe — aucune donnée bancaire ne
+              transite par nos serveurs
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Thanks */}
       <section className="py-16 bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20">
         <div className="max-w-3xl mx-auto px-4 text-center">
@@ -230,9 +332,9 @@ const DonsPage = () => {
           </p>
         </div>
       </section>
-
-      <Footer />
     </div>
+    <Footer />
+    </>
   );
 };
 

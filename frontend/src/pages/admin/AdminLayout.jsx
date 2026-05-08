@@ -12,6 +12,9 @@ import {
   LogOut,
   ExternalLink,
   Shield,
+  Mail,
+  AlertTriangle,
+  Send,
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -29,9 +32,12 @@ const AdminLayout = () => {
     { to: "/admin/programs", icon: Calendar, label: "Programmes" },
     { to: "/admin/videos", icon: Video, label: "Vidéos" },
     { to: "/admin/media", icon: ImageIcon, label: "Médiathèque" },
+    { to: "/admin/messages", icon: Mail, label: "Messages" },
+    { to: "/admin/breaking", icon: AlertTriangle, label: "Flash & Stats" },
   ];
 
   if (user?.role === "admin") {
+    navItems.push({ to: "/admin/newsletter", icon: Send, label: "Newsletter" });
     navItems.push({ to: "/admin/users", icon: Users, label: "Utilisateurs" });
   }
 

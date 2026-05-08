@@ -592,6 +592,296 @@ async def admin_stats(_: dict = Depends(editor_required)):
 
 
 # =========================
+# AI assist (Emergent LLM)
+# =========================
+class AiAssistIn(BaseModel):
+    prompt: str
+
+
+class AiSummarizeIn(BaseModel):
+    body: str
+
+
+@api.post("/ai/assist")
+async def ai_assist(payload: AiAssistIn, _: dict = Depends(editor_required)):
+    from ai_utils import generate_article_draft
+    try:
+        text = await generate_article_draft(payload.prompt)
+        return {"draft": text}
+    except Exception as e:
+        logger.error(f"AI assist failed: {e}")
+        raise HTTPException(status_code=500, detail="Génération IA indisponible")
+
+
+@api.post("/ai/summarize")
+async def ai_summarize(payload: AiSummarizeIn, _: dict = Depends(editor_required)):
+    from ai_utils import summarize_article
+    try:
+        return {"summary": await summarize_article(payload.body)}
+    except Exception as e:
+        logger.error(f"AI summarize failed: {e}")
+        raise HTTPException(status_code=500, detail="Résumé IA indisponible")
+
+
+# =========================
+# Comments (on articles)
+# =========================
+class CommentIn(BaseModel):
+    author: str
+    content: str
+
+
+@api.get("/articles/{article_id}/comments")
+async def list_comments(article_id: str):
+    items = await db.comments.find(
+        {"article_id": article_id, "approved": True}, {"_id": 0}
+    ).sort("created_at", -1).to_list(500)
+    return items
+
+
+@api.post("/articles/{article_id}/comments")
+async def create_comment(article_id: str, payload: CommentIn):
+    art = await db.articles.find_one({"id": article_id}, {"_id": 0, "id": 1})
+    if not art:
+        raise HTTPException(status_code=404, detail="Article introuvable")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "article_id": article_id,
+        "author": payload.author[:80],
+        "content": payload.content[:2000],
+        "approved": True,
+        "created_at": _now(),
+    }
+    await db.comments.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.get("/admin/comments")
+async def admin_list_comments(_: dict = Depends(editor_required)):
+    items = await db.comments.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return items
+
+
+@api.delete("/comments/{comment_id}")
+async def delete_comment(comment_id: str, _: dict = Depends(editor_required)):
+    result = await db.comments.delete_one({"id": comment_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Introuvable")
+    return {"ok": True}
+
+
+# =========================
+# Newsletter
+# =========================
+class NewsletterIn(BaseModel):
+    email: EmailStr
+
+
+@api.post("/newsletter")
+async def newsletter_subscribe(payload: NewsletterIn):
+    email = payload.email.lower().strip()
+    existing = await db.newsletter.find_one({"email": email})
+    if existing:
+        return {"ok": True, "already": True}
+    await db.newsletter.insert_one({
+        "id": str(uuid.uuid4()),
+        "email": email,
+        "created_at": _now(),
+    })
+    return {"ok": True}
+
+
+@api.get("/admin/newsletter")
+async def admin_list_newsletter(_: dict = Depends(admin_required)):
+    items = await db.newsletter.find({}, {"_id": 0}).sort("created_at", -1).to_list(5000)
+    return items
+
+
+# =========================
+# Listener messages
+# =========================
+class MessageIn(BaseModel):
+    name: str
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    subject: str
+    content: str
+
+
+@api.post("/messages")
+async def create_message(payload: MessageIn):
+    doc = {
+        "id": str(uuid.uuid4()),
+        **payload.model_dump(),
+        "read": False,
+        "created_at": _now(),
+    }
+    await db.messages.insert_one(doc)
+    doc.pop("_id", None)
+    return {"ok": True, "id": doc["id"]}
+
+
+@api.get("/admin/messages")
+async def admin_list_messages(_: dict = Depends(editor_required)):
+    items = await db.messages.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return items
+
+
+@api.put("/admin/messages/{mid}/read")
+async def mark_message_read(mid: str, _: dict = Depends(editor_required)):
+    await db.messages.update_one({"id": mid}, {"$set": {"read": True}})
+    return {"ok": True}
+
+
+@api.delete("/admin/messages/{mid}")
+async def delete_message(mid: str, _: dict = Depends(editor_required)):
+    await db.messages.delete_one({"id": mid})
+    return {"ok": True}
+
+
+# =========================
+# Breaking news banner (config)
+# =========================
+class BreakingIn(BaseModel):
+    active: bool
+    text: Optional[str] = ""
+    link: Optional[str] = ""
+
+
+@api.get("/breaking")
+async def get_breaking():
+    doc = await db.config.find_one({"key": "breaking"}, {"_id": 0})
+    if not doc:
+        return {"active": False, "text": "", "link": ""}
+    return doc.get("value", {"active": False, "text": "", "link": ""})
+
+
+@api.put("/breaking")
+async def set_breaking(payload: BreakingIn, _: dict = Depends(editor_required)):
+    await db.config.update_one(
+        {"key": "breaking"},
+        {"$set": {"key": "breaking", "value": payload.model_dump()}},
+        upsert=True,
+    )
+    return payload.model_dump()
+
+
+# =========================
+# Stripe donations (diaspora)
+# =========================
+class DonationIn(BaseModel):
+    amount_eur: float
+    name: Optional[str] = "Donateur anonyme"
+
+
+@api.post("/donations/stripe/checkout")
+async def stripe_checkout(payload: DonationIn, request: Request):
+    import stripe as stripe_lib
+    stripe_lib.api_key = os.environ.get("STRIPE_API_KEY", "")
+    if not stripe_lib.api_key:
+        raise HTTPException(status_code=500, detail="Stripe non configuré")
+    if payload.amount_eur < 1:
+        raise HTTPException(status_code=400, detail="Montant minimum 1 €")
+    frontend = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+    try:
+        session = stripe_lib.checkout.Session.create(
+            mode="payment",
+            line_items=[{
+                "price_data": {
+                    "currency": "eur",
+                    "product_data": {"name": "Don à Radio Fraternité FM Mamou"},
+                    "unit_amount": int(payload.amount_eur * 100),
+                },
+                "quantity": 1,
+            }],
+            success_url=f"{frontend}/dons?success=1",
+            cancel_url=f"{frontend}/dons?canceled=1",
+            metadata={"donor_name": payload.name or ""},
+        )
+        await db.donations.insert_one({
+            "id": str(uuid.uuid4()),
+            "stripe_session_id": session.id,
+            "amount_eur": payload.amount_eur,
+            "name": payload.name,
+            "status": "pending",
+            "created_at": _now(),
+        })
+        return {"url": session.url, "session_id": session.id}
+    except Exception as e:
+        logger.error(f"Stripe checkout failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Erreur Stripe: {str(e)[:120]}")
+
+
+@api.get("/admin/donations")
+async def admin_list_donations(_: dict = Depends(admin_required)):
+    items = await db.donations.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return items
+
+
+# =========================
+# RSS feed
+# =========================
+@api.get("/rss")
+async def rss_feed():
+    articles = await db.articles.find(
+        {"published": True}, {"_id": 0}
+    ).sort("created_at", -1).to_list(50)
+    frontend = os.environ.get("FRONTEND_URL", "")
+    items_xml = ""
+    for a in articles:
+        link = f"{frontend}/article/{a['id']}"
+        items_xml += f"""
+    <item>
+      <title><![CDATA[{a['title']}]]></title>
+      <link>{link}</link>
+      <guid>{a['id']}</guid>
+      <description><![CDATA[{a.get('excerpt','')}]]></description>
+      <pubDate>{a.get('created_at','')}</pubDate>
+      <category>{a.get('category_slug','')}</category>
+    </item>"""
+    xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Radio Fraternité FM Mamou</title>
+    <link>{frontend}</link>
+    <description>Actualités de Mamou et Moyenne-Guinée, diffusées sur 94.9 MHz.</description>
+    <language>fr</language>{items_xml}
+  </channel>
+</rss>"""
+    return FastApiResponse(content=xml, media_type="application/rss+xml")
+
+
+# =========================
+# Enhanced admin stats
+# =========================
+@api.get("/admin/stats/detailed")
+async def admin_stats_detailed(_: dict = Depends(editor_required)):
+    total_views = 0
+    top_articles = []
+    arts = await db.articles.find({"published": True}, {"_id": 0, "id": 1, "title": 1, "views": 1, "category_slug": 1}).sort("views", -1).to_list(10)
+    top_articles = arts
+    for a in arts:
+        total_views += a.get("views", 0)
+    # category counts
+    by_cat = {}
+    all_arts = await db.articles.find({}, {"_id": 0, "category_slug": 1, "views": 1}).to_list(5000)
+    for a in all_arts:
+        c = a.get("category_slug", "autre")
+        by_cat.setdefault(c, {"count": 0, "views": 0})
+        by_cat[c]["count"] += 1
+        by_cat[c]["views"] += a.get("views", 0)
+    return {
+        "top_articles": top_articles,
+        "total_views": sum(a.get("views", 0) for a in all_arts),
+        "by_category": [{"slug": k, **v} for k, v in by_cat.items()],
+        "newsletter_subs": await db.newsletter.count_documents({}),
+        "unread_messages": await db.messages.count_documents({"read": False}),
+        "comments": await db.comments.count_documents({}),
+    }
+
+
+# =========================
 # Wiring
 # =========================
 app.include_router(api)

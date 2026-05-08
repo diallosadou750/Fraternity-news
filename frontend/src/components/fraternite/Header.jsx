@@ -5,13 +5,16 @@ import {
   ChevronDown, Globe, User, Bell
 } from 'lucide-react';
 import { categories } from '../../data/fraterniteData';
+import { useAudioPlayer } from '../../contexts/AudioPlayerContext';
+import { api } from '../../lib/api';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const location = useLocation();
+  const { currentTrack, isPlaying, play, pause } = useAudioPlayer() || {};
+  const [streamUrl, setStreamUrl] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +24,22 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    (async () => {
+      try {
+        const { data } = await api.get("/streams");
+        setStreamUrl(data.radio.url);
+      } catch {}
+    })();
+  }, []);
+
+  const radioActive = currentTrack?.url === streamUrl && isPlaying;
+  const toggleRadio = () => {
+    if (!streamUrl || !play) return;
+    if (radioActive) pause();
+    else play({ url: streamUrl, title: "Fraternité FM — Direct", subtitle: "94.9 MHz · Mamou" });
+  };
+
   const navItems = [
     { name: 'Accueil', path: '/' },
     { name: 'Actualités', path: '/actualites' },
@@ -29,6 +48,7 @@ const Header = () => {
     { name: 'Équipe', path: '/equipe' },
     { name: 'Sponsors', path: '/sponsors' },
     { name: 'Dons', path: '/dons' },
+    { name: 'Favoris', path: '/favoris' },
     { name: 'Contact', path: '/contact' }
   ];
 
@@ -41,24 +61,24 @@ const Header = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-10">
             <button 
-              onClick={() => setIsPlaying(!isPlaying)}
+              onClick={toggleRadio}
               className="flex items-center gap-2 text-white hover:text-white/80 transition-colors group"
             >
               <span className="relative flex items-center justify-center w-6 h-6">
-                {isPlaying ? (
+                {radioActive ? (
                   <Pause className="w-4 h-4" />
                 ) : (
                   <Play className="w-4 h-4 ml-0.5" />
                 )}
-                {isPlaying && (
+                {radioActive && (
                   <span className="absolute inset-0 bg-white/30 rounded-full animate-ping" />
                 )}
               </span>
               <span className="text-sm font-semibold">Écouter en direct · 94.9 FM</span>
-              {isPlaying && (
-                <span className="flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
+              {radioActive && (
+                <span className="hidden sm:flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
                   <Volume2 className="w-3 h-3" />
-                  Le Grand Journal
+                  En direct
                 </span>
               )}
             </button>

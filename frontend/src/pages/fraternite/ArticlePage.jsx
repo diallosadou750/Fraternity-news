@@ -5,6 +5,8 @@ import remarkGfm from "remark-gfm";
 import Header from "../../components/fraternite/Header";
 import Footer from "../../components/fraternite/Footer";
 import ArticleCard from "../../components/fraternite/ArticleCard";
+import ArticleActions from "../../components/fraternite/ArticleActions";
+import CommentsSection from "../../components/fraternite/CommentsSection";
 import { TrendingTopics } from "../../components/fraternite/Widgets";
 import { api } from "../../lib/api";
 import { Clock, User, Eye, Calendar, ArrowLeft } from "lucide-react";
@@ -94,23 +96,26 @@ const ArticlePage = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-white/60 text-sm py-4 border-y border-white/10 mb-8">
-            <span className="flex items-center gap-2">
-              <User className="w-4 h-4" />
-              {article.author}
-            </span>
-            <span className="flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              {formatDate(article.created_at)}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock className="w-4 h-4" />
-              {article.read_time}
-            </span>
-            <span className="flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              {article.views} vues
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 mb-8">
+            <div className="flex flex-wrap items-center gap-4 text-white/60 text-sm">
+              <span className="flex items-center gap-2">
+                <User className="w-4 h-4" />
+                {article.author}
+              </span>
+              <span className="flex items-center gap-2">
+                <Calendar className="w-4 h-4" />
+                {formatDate(article.created_at)}
+              </span>
+              <span className="flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                {article.read_time}
+              </span>
+              <span className="flex items-center gap-2">
+                <Eye className="w-4 h-4" />
+                {article.views} vues
+              </span>
+            </div>
+            <ArticleActions article={article} />
           </div>
 
           {article.image && (
@@ -126,6 +131,8 @@ const ArticlePage = () => {
               {article.body}
             </ReactMarkdown>
           </div>
+
+          <CommentsSection articleId={article.id} />
 
           {related.length > 0 && (
             <div className="mt-16 pt-12 border-t border-white/10">

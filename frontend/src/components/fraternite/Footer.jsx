@@ -1,15 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Youtube, Instagram, Linkedin, Mail, Phone, MapPin, Radio, Tv } from 'lucide-react';
+import { Facebook, Twitter, Youtube, Instagram, Linkedin, Mail, Phone, MapPin, Radio, Tv, MessageCircle } from 'lucide-react';
 import { footerData } from '../../data/fraterniteData';
+import { api } from '../../lib/api';
+import { toast } from 'sonner';
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+  const [subLoading, setSubLoading] = useState(false);
+
+  const subscribe = async (e) => {
+    e.preventDefault();
+    setSubLoading(true);
+    try {
+      await api.post('/newsletter', { email });
+      toast.success('Merci ! Vous êtes abonné.');
+      setEmail('');
+    } catch (err) {
+      toast.error("Erreur lors de l'abonnement");
+    } finally {
+      setSubLoading(false);
+    }
+  };
+
   const socialIcons = {
     Facebook: Facebook,
     Twitter: Twitter,
     YouTube: Youtube,
     Instagram: Instagram,
-    LinkedIn: Linkedin
+    LinkedIn: Linkedin,
+    WhatsApp: MessageCircle,
   };
 
   return (
@@ -22,14 +42,23 @@ const Footer = () => {
               <h3 className="text-2xl font-bold text-white mb-2">Restez informé</h3>
               <p className="text-white/60">Recevez nos actualités directement dans votre boîte mail</p>
             </div>
-            <form className="flex w-full md:w-auto gap-2">
+            <form onSubmit={subscribe} className="flex w-full md:w-auto gap-2" data-testid="newsletter-form">
               <input
                 type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Votre adresse email"
+                data-testid="newsletter-email"
                 className="flex-1 md:w-72 px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-amber-500"
               />
-              <button className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all">
-                S'abonner
+              <button
+                type="submit"
+                disabled={subLoading}
+                data-testid="newsletter-submit"
+                className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all disabled:opacity-60"
+              >
+                {subLoading ? '...' : "S'abonner"}
               </button>
             </form>
           </div>
@@ -129,6 +158,23 @@ const Footer = () => {
             })}
           </div>
         </div>
+        <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-4 text-center md:text-left">
+          <a
+            href="/api/rss"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white/50 hover:text-amber-500 text-xs transition-colors"
+          >
+            📡 Flux RSS
+          </a>
+          <Link to="/favoris" className="text-white/50 hover:text-amber-500 text-xs transition-colors">
+            ❤ Mes favoris
+          </Link>
+          <Link to="/admin/login" className="text-white/50 hover:text-amber-500 text-xs transition-colors">
+            🔐 Espace Admin
+          </Link>
+        </div>
+
       </div>
 
       {/* Bottom bar */}

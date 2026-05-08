@@ -3,18 +3,34 @@ import Header from "../../components/fraternite/Header";
 import Footer from "../../components/fraternite/Footer";
 import { Mail, Phone, MapPin, Send, MessageCircle, Facebook, Youtube } from "lucide-react";
 import { toast } from "sonner";
+import { api, formatApiError } from "../../lib/api";
 
 const ContactPage = () => {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [loading, setLoading] = useState(false);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const text = encodeURIComponent(
-      `Bonjour Fraternité FM,\n\nNom: ${form.name}\nEmail: ${form.email}\nSujet: ${form.subject}\n\n${form.message}`
-    );
-    window.open(`https://wa.me/224629020259?text=${text}`, "_blank");
-    toast.success("Redirection vers WhatsApp...");
-    setForm({ name: "", email: "", subject: "", message: "" });
+    setLoading(true);
+    try {
+      await api.post("/messages", {
+        name: form.name,
+        email: form.email,
+        subject: form.subject,
+        content: form.message,
+      });
+      // Also open WhatsApp for immediate response
+      const text = encodeURIComponent(
+        `Bonjour Fraternité FM,\n\nNom: ${form.name}\nEmail: ${form.email}\nSujet: ${form.subject}\n\n${form.message}`
+      );
+      window.open(`https://wa.me/224629020259?text=${text}`, "_blank");
+      toast.success("Message envoyé ! La rédaction vous répondra rapidement.");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch (err) {
+      toast.error(formatApiError(err.response?.data?.detail) || err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -151,10 +167,11 @@ const ContactPage = () => {
               <button
                 type="submit"
                 data-testid="contact-submit"
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors"
+                disabled={loading}
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors disabled:opacity-60"
               >
                 <MessageCircle className="w-4 h-4" />
-                Envoyer via WhatsApp
+                {loading ? "Envoi..." : "Envoyer le message"}
               </button>
             </form>
           </div>

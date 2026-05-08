@@ -30,6 +30,46 @@ const ArticleEditPage = () => {
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState("edit");
   const [uploading, setUploading] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [showAi, setShowAi] = useState(false);
+
+  const aiGenerate = async () => {
+    if (!aiPrompt.trim()) return;
+    setAiLoading(true);
+    try {
+      const { data } = await api.post("/ai/assist", { prompt: aiPrompt });
+      const draft = data.draft || "";
+      // Extract first # title as article title if form.title is empty
+      const titleMatch = draft.match(/^#\s+(.+)$/m);
+      if (titleMatch && !form.title) {
+        setForm((f) => ({ ...f, title: titleMatch[1].trim() }));
+      }
+      // Remove the first H1 from body
+      const body = draft.replace(/^#\s+.+$/m, "").trim();
+      setForm((f) => ({ ...f, body }));
+      toast.success("Article généré par l'IA — relisez et ajustez");
+      setShowAi(false);
+    } catch (e) {
+      toast.error(formatApiError(e.response?.data?.detail) || e.message);
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  const aiSummarize = async () => {
+    if (!form.body.trim()) {
+      toast.error("Le corps de l'article est vide");
+      return;
+    }
+    try {
+      const { data } = await api.post("/ai/summarize", { body: form.body });
+      setForm((f) => ({ ...f, excerpt: data.summary }));
+      toast.success("Chapeau généré automatiquement");
+    } catch (e) {
+      toast.error(formatApiError(e.response?.data?.detail) || e.message);
+    }
+  };
 
   useEffect(() => {
     (async () => {
@@ -144,6 +184,64 @@ const ArticleEditPage = () => {
         {isNew ? "Nouvel article" : "Modifier l'article"}
       </h1>
 
+      {isNew && (
+        <div className="mb-6">
+          {!showAi ? (
+            <button
+              type="button"
+              onClick={() => setShowAi(true)}
+              data-testid="ai-assist-btn"
+              className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-purple-500 to-pink-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-500/25 transition-all"
+            >
+              <Sparkles className="w-4 h-4" />
+              Assistant IA rédacteur
+            </button>
+          ) : (
+            <div className="bg-gradient-to-br from-purple-500/10 to-pink-600/5 border border-purple-500/30 rounded-2xl p-5 space-y-3">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-purple-400" />
+                <h3 className="text-white font-bold">Assistant IA — Générer un brouillon</h3>
+              </div>
+              <p className="text-white/70 text-sm">
+                Décrivez brièvement le sujet. L'IA produira un article complet
+                en Markdown à relire et ajuster.
+              </p>
+              <textarea
+                rows={3}
+                value={aiPrompt}
+                onChange={(e) => setAiPrompt(e.target.value)}
+                data-testid="ai-prompt"
+                placeholder="Ex: Inauguration d'un forage à Kégnéko, 200 familles bénéficiaires, financement partenaire français"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-purple-500 resize-none"
+              />
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={aiGenerate}
+                  disabled={aiLoading || !aiPrompt.trim()}
+                  data-testid="ai-generate"
+                  className="flex items-center gap-2 px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white text-sm font-semibold rounded-xl transition-colors disabled:opacity-60"
+                >
+                  {aiLoading ? (
+                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    <Wand2 className="w-4 h-4" />
+                  )}
+                  {aiLoading ? "Génération..." : "Générer"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowAi(false)}
+                  className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white text-sm rounded-xl transition-colors"
+                >
+                  Annuler
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div>
@@ -158,7 +256,18 @@ const ArticleEditPage = () => {
           </div>
 
           <div>
-            <label className="block text-white/70 text-sm font-medium mb-2">Chapeau</label>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-white/70 text-sm font-medium">Chapeau</label>
+              <button
+                type="button"
+                onClick={aiSummarize}
+                data-testid="ai-summarize"
+                className="flex items-center gap-1 text-purple-400 hover:text-purple-300 text-xs font-medium"
+              >
+                <Sparkles className="w-3 h-3" />
+                Générer depuis le corps
+              </button>
+            </div>
             <textarea
               required
               data-testid="article-excerpt-input"

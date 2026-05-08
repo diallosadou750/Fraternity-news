@@ -1,75 +1,79 @@
 # Radio Fraternité FM Mamou — Product Requirements Document
 
-## Identité de la station (officielle)
-- **Nom** : Radio Fraternité FM Mamou
-- **Fréquence** : 94.9 MHz
-- **Ville** : Mamou, République de Guinée
-- **Type** : Radio communautaire
-- **Stream online** : Zeno.fm (`https://stream.zeno.fm/z951m76tyc9uv`)
+## Identité
+- **Nom** : Radio Fraternité FM Mamou · **94.9 MHz**
+- **Ville** : Mamou, République de Guinée (Moyenne-Guinée)
+- **Stream** : Zeno.fm (`https://stream.zeno.fm/z951m76tyc9uv`)
+- **Équipe** : PDG Sidi Diallo · DG Sadou Diallo · Rédacteur Lougmane Diallo · Resp. Technique Fatoumata Binta Keita
+- **WhatsApp** : +224 629 020 259 / +224 610 532 824
+- **Email** : contact@fraternitefm-mamou.com
 
-## Équipe
-| Poste | Nom |
-|-------|-----|
-| PDG | M. Sidi Diallo |
-| Directeur Général | M. Sadou Diallo |
-| Rédacteur en Chef | M. Lougmane Diallo |
-| Responsable Technique | Mme Fatoumata Binta Keita |
+## Stack
+React 19 + React Router 7 + Tailwind + Shadcn + react-markdown + react-helmet-async · FastAPI + Motor (MongoDB) + PyJWT + bcrypt · Emergent Object Storage + Emergent LLM (Claude Sonnet) + Stripe
 
-## Contacts
-- WhatsApp : +224 629 020 259 / +224 610 532 824
-- Email : contact@fraternitefm-mamou.com
-- Localisation : Mamou, Moyenne-Guinée
-
-## Stack (contrainte plateforme)
-- **Frontend** : React 19 + React Router 7 + Tailwind + Shadcn UI + react-markdown
-- **Backend** : FastAPI + Motor (MongoDB async) + PyJWT + bcrypt
-- **Database** : MongoDB
-- **Storage** : Emergent Object Storage
-
-## Fonctionnalités en production (2026-02)
+## Fonctionnalités livrées (2026-02)
 
 ### Site public
-- `/` — Accueil (article à la une, widgets live radio/TV, grille catégories, vidéos, CTA écoute/don)
-- `/actualites` & `/category/:slug` — Liste articles filtrable
-- `/article/:id` — Article complet Markdown
-- `/radio` — Lecteur audio Zeno.fm + programmes radio
-- `/tv` — Lecteur vidéo HLS + programmes TV
-- `/videos` — Grille vidéos avec lecteur intégré
-- `/programmes` — Grille complète radio + TV
-- `/equipe` — Présentation station + équipe (4 membres)
-- `/sponsors` — 3 formules (Bronze / Argent / Or) + CTA WhatsApp
-- `/dons` — Mobile Money (Orange / MTN) avec instructions USSD + confirmation WhatsApp
-- `/contact` — Formulaire envoyant vers WhatsApp +224 629 020 259
+- `/` Accueil (featured + live widgets + catégories)
+- `/actualites` + `/category/:slug` liste filtrable
+- `/article/:id` **article complet avec TTS (lire à voix haute), favoris, partage, commentaires**
+- `/radio` lecteur live Zeno.fm + programmes (**player global persistant**)
+- `/tv` HLS + programmes TV
+- `/videos` grille avec lecteur
+- `/programmes` grille complète
+- `/equipe` présentation + 4 membres
+- `/sponsors` Bronze/Argent/Or (GNF) + CTA WhatsApp
+- `/dons` Orange Money + MTN + **Stripe (diaspora EUR)**
+- `/favoris` articles sauvegardés (localStorage)
+- `/contact` form → MongoDB + WhatsApp auto
 
-### Auth & Admin (inchangé)
-- JWT custom (24h access + 7j refresh)
-- 4 rôles : admin / editor / journalist / reader
-- Dashboard CMS : CRUD articles (Markdown), programmes, vidéos, users, médiathèque
+### Composants transverses
+- **🔴 Sticky audio player global** : reste en bas de l'écran, continuité totale Zeno.fm entre pages
+- **🚨 Breaking news banner** : activable par l'admin
+- **📰 Newsletter** : inscription depuis le footer → stockée en MongoDB, export CSV admin
+- **📡 RSS feed** (`/api/rss`)
+- **📱 PWA manifest** : installable sur mobile
+- **🔗 Open Graph / SEO** sur articles
 
-## Credentials test (`/app/memory/test_credentials.md`)
+### Dashboard Admin
+- Login JWT, dashboard avec stats
+- CRUD articles avec **IA rédacteur (Claude Sonnet via Emergent LLM)** + **IA résumé automatique** + Markdown editor + preview
+- CRUD programmes, vidéos, utilisateurs, médiathèque
+- **Messages auditeurs** : lecture, marquage, réponse WhatsApp/email en 1 clic
+- **Flash info & Stats** : activation bandeau rouge + top 10 articles + répartition par catégorie + vues totales + non-lus
+- **Newsletter** (admin only) : liste abonnés + export CSV
+- **Commentaires** : modération depuis l'admin
+
+### Nouveaux endpoints API
+- `POST /api/ai/assist` — génère article complet en Markdown (Claude)
+- `POST /api/ai/summarize` — résume un article
+- `GET/POST/DELETE /api/articles/{id}/comments`
+- `GET/PUT /api/breaking` — flash info banner config
+- `POST /api/newsletter` + `GET /api/admin/newsletter`
+- `POST /api/messages` + `GET /api/admin/messages` + `PUT .../{id}/read` + `DELETE`
+- `POST /api/donations/stripe/checkout` + `GET /api/admin/donations`
+- `GET /api/rss` (XML RSS 2.0)
+- `GET /api/admin/stats/detailed` (top articles, par catégorie)
+- `GET /api/station` + `GET /api/team` + `GET /api/streams`
+
+## Credentials
 - Admin : admin@fraternitemedia.com / Admin@2025!
 - Editor : editor@fraternitemedia.com / Editor@2025!
 
-## Nouveaux endpoints backend
-- `GET /api/station` — infos de la station
-- `GET /api/team` — liste des membres
-- `GET /api/streams` — URLs streaming (Zeno.fm)
+## ⚠️ À noter
+- **Budget Emergent LLM épuisé** — les endpoints `/api/ai/*` répondent 500 "Résumé IA indisponible". Recharger le budget via Profile → Universal Key → Add Balance.
+- Stripe en mode **TEST** (`sk_test_emergent`) — passer en mode live quand prêt.
 
-## Backlog (itération progressive)
-- **P0** : Mettre à jour les articles seed avec du contenu guinéen local (Mamou, Moyenne-Guinée)
-- **P0** : Migrer les emails admin vers `@fraternitefm-mamou.com`
-- **P0** : Intégrer **OneSignal** (clés user à obtenir)
-- **P1** : Intégrer vrais embeds Facebook Live + YouTube Live (URLs user à obtenir)
-- **P1** : Couleurs Guinée en option (rouge #CE1126 / jaune #FCD116 / vert #009460)
-- **P1** : Sticky audio player persistant entre pages
-- **P2** : Upload logos sponsors via médiathèque + affichage dynamique
-- **P2** : Page "Podcasts / Replay" (émissions rediffusables)
-- **P2** : Analytics d'écoute (durée moyenne, pic d'audience)
+## Backlog (futur)
+- **P0** : OneSignal push notifications (attend `appId` utilisateur)
+- **P0** : Recharger budget Emergent LLM pour activer l'IA rédacteur
+- **P1** : Vraies URLs Facebook Live + YouTube Live
+- **P1** : Couleurs Guinée 🇬🇳 (rouge/jaune/vert) en thème alternatif
+- **P1** : Podcasts / Replay des émissions passées
+- **P1** : Multilingue FR + Pular + EN
+- **P2** : Sondages en direct, heatmap géographique auditeurs, webhook Stripe signature validation
 - **P3** : App mobile React Native
 
 ## Fichiers clés
-- Backend : `/app/backend/server.py`, `auth_utils.py`, `storage_utils.py`, `seed_data.py`
-- Frontend routing : `/app/frontend/src/App.js`
-- Pages publiques : `/app/frontend/src/pages/fraternite/*`
-- Pages admin : `/app/frontend/src/pages/admin/*`
-- Composants : `/app/frontend/src/components/fraternite/*`
+Backend : `server.py`, `auth_utils.py`, `storage_utils.py`, `ai_utils.py`, `seed_data.py`
+Frontend : `App.js`, `contexts/{Auth,AudioPlayer}Context.jsx`, `lib/api.js`, `pages/fraternite/*`, `pages/admin/*`, `components/fraternite/*`
