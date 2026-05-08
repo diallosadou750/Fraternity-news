@@ -156,7 +156,7 @@ const HomePage = () => {
         <section className="py-16 bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Radio Fraternité FM Mamou · 94.9 MHz
+              Fraternité Médias · 94.9 MHz
             </h2>
             <p className="text-white/70 text-lg mb-8">
               La voix de la Moyenne-Guinée, 24h/24 sur 94.9 MHz et en streaming

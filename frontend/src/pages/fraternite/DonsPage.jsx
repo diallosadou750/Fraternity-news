@@ -84,7 +84,7 @@ const DonsPage = () => {
             <Heart className="w-8 h-8 text-white" fill="white" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
-            Soutenez Radio Fraternité FM
+            Soutenez Fraternité Médias
           </h1>
           <p className="text-white/70 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
             Votre don nous permet de continuer à informer, éduquer et divertir
@@ -328,7 +328,7 @@ const DonsPage = () => {
           <h2 className="text-3xl font-bold text-white mb-3">Merci !</h2>
           <p className="text-white/80 text-lg">
             Chaque don, grand ou petit, nous aide à maintenir le signal de
-            Fraternité FM 94.9 MHz pour toute la communauté.
+            Fraternité Médias 94.9 MHz pour toute la communauté.
           </p>
         </div>
       </section>

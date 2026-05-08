@@ -21,7 +21,7 @@ const ContactPage = () => {
       });
       // Also open WhatsApp for immediate response
       const text = encodeURIComponent(
-        `Bonjour Fraternité FM,\n\nNom: ${form.name}\nEmail: ${form.email}\nSujet: ${form.subject}\n\n${form.message}`
+        `Bonjour Fraternité Médias,\n\nNom: ${form.name}\nEmail: ${form.email}\nSujet: ${form.subject}\n\n${form.message}`
       );
       window.open(`https://wa.me/224629020259?text=${text}`, "_blank");
       toast.success("Message envoyé ! La rédaction vous répondra rapidement.");

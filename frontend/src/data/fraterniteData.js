@@ -237,7 +237,7 @@ export const categories = [
 export const liveStreams = {
   radio: {
     url: "https://stream.radioparadise.com/aac-320",
-    name: "Fraternité Radio",
+    name: "Fraternité Médias",
     currentShow: "Le Grand Journal",
     host: "Mariama Diallo"
   },
@@ -250,7 +250,7 @@ export const liveStreams = {
 };
 
 export const footerData = {
-  about: "Radio Fraternité FM Mamou, 94.9 MHz — Radio communautaire guinéenne émettant depuis Mamou. Information, éducation et divertissement au service des auditeurs de Guinée et de la diaspora.",
+  about: "Fraternité Médias, 94.9 MHz — Radio communautaire guinéenne émettant depuis Mamou. Information, éducation et divertissement au service des auditeurs de Guinée et de la diaspora.",
   sections: [
     {
       title: "Navigation",

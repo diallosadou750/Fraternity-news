@@ -32,7 +32,7 @@ const EquipePage = () => {
             </span>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight">
-            Radio Fraternité FM Mamou
+            Fraternité Médias
           </h1>
           <p className="text-amber-500 text-xl md:text-2xl font-semibold mt-3">
             94.9 MHz · Radio communautaire guinéenne
@@ -85,7 +85,7 @@ const EquipePage = () => {
               L'équipe
             </h2>
             <p className="text-white/60 mt-2 text-lg">
-              Les femmes et les hommes qui font Fraternité FM.
+              Les femmes et les hommes qui font Fraternité Médias.
             </p>
           </div>
 

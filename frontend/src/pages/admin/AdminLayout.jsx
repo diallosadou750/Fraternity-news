@@ -53,7 +53,7 @@ const AdminLayout = () => {
           <div>
             <h1 className="text-white font-bold text-sm">Admin</h1>
             <p className="text-amber-500 text-[10px] font-medium uppercase tracking-wider -mt-0.5">
-              Fraternité FM
+              Fraternité Médias
             </p>
           </div>
         </Link>

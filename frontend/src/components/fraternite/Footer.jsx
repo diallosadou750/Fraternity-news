@@ -75,12 +75,12 @@ const Footer = () => {
                 <span className="text-white font-black text-lg">FM</span>
               </div>
               <div>
-                <h1 className="text-white font-bold text-xl">Fraternité FM</h1>
+                <h1 className="text-white font-bold text-xl">Fraternité Médias</h1>
                 <p className="text-amber-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
               </div>
             </Link>
             <p className="text-white/60 leading-relaxed mb-6">
-              Radio communautaire émettant depuis Mamou, République de Guinée. Nous informons, éduquons et divertissons nos auditeurs 24h/24 sur 94.9 MHz et en streaming.
+              Fraternité Médias — Radio communautaire 94.9 MHz émettant depuis Mamou, République de Guinée. Nous informons, éduquons et divertissons nos auditeurs 24h/24 sur la bande FM et en streaming.
             </p>
             <div className="space-y-3 text-white/60">
               <a href="mailto:contact@fraternitefm-mamou.com" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
@@ -178,7 +178,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-white/40 text-sm">
-            <p>© 2026 Radio Fraternité FM Mamou · 94.9 MHz · Tous droits réservés.</p>
+            <p>© 2026 Fraternité Médias · 94.9 MHz Mamou · Tous droits réservés.</p>
             <div className="flex items-center gap-6">
               <Link to="/privacy" className="hover:text-white transition-colors">Confidentialité</Link>
               <Link to="/terms" className="hover:text-white transition-colors">Conditions</Link>

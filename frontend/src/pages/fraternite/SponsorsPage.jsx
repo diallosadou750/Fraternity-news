@@ -65,10 +65,10 @@ const SponsorsPage = () => {
             Sponsors & Partenaires
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
-            Faites rayonner votre marque sur <span className="text-amber-500">Fraternité FM 94.9</span>
+            Faites rayonner votre marque sur <span className="text-amber-500">Fraternité Médias 94.9</span>
           </h1>
           <p className="text-white/70 text-lg mt-6 max-w-3xl mx-auto">
-            Nos auditeurs écoutent Radio Fraternité FM Mamou chaque jour à
+            Nos auditeurs écoutent Fraternité Médias chaque jour à
             travers la Moyenne-Guinée et en streaming. Devenez partenaire et
             associez votre image à une radio communautaire de confiance.
           </p>

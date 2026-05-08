@@ -37,7 +37,7 @@ const Header = () => {
   const toggleRadio = () => {
     if (!streamUrl || !play) return;
     if (radioActive) pause();
-    else play({ url: streamUrl, title: "Fraternité FM — Direct", subtitle: "94.9 MHz · Mamou" });
+    else play({ url: streamUrl, title: "Fraternité Médias — Direct", subtitle: "94.9 MHz · Mamou" });
   };
 
   const navItems = [
@@ -74,7 +74,7 @@ const Header = () => {
                   <span className="absolute inset-0 bg-white/30 rounded-full animate-ping" />
                 )}
               </span>
-              <span className="text-sm font-semibold">Écouter en direct · 94.9 FM</span>
+              <span className="text-sm font-semibold">Écouter Fraternité Médias · 94.9 FM</span>
               {radioActive && (
                 <span className="hidden sm:flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
                   <Volume2 className="w-3 h-3" />
@@ -108,7 +108,7 @@ const Header = () => {
                 </div>
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-white font-bold text-xl leading-tight">Fraternité FM</h1>
+                <h1 className="text-white font-bold text-xl leading-tight">Fraternité Médias</h1>
                 <p className="text-amber-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
               </div>
             </Link>

@@ -434,14 +434,14 @@ async def get_streams():
         return {
             "radio": {
                 "url": "https://stream.zeno.fm/z951m76tyc9uv",
-                "name": "Radio Fraternité FM Mamou",
+                "name": "Fraternité Médias",
                 "frequency": "94.9 MHz",
                 "current_show": "Le Grand Journal",
                 "host": "Rédaction",
             },
             "tv": {
                 "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-                "name": "Fraternité FM Live",
+                "name": "Fraternité Médias Live",
                 "current_show": "Direct studio",
                 "is_live": True,
             },
@@ -452,8 +452,8 @@ async def get_streams():
 @api.get("/team")
 async def get_team():
     return [
-        {"id": "pdg", "name": "M. Sidi Diallo", "role": "Président Directeur Général", "bio": "Président fondateur de Radio Fraternité FM Mamou.", "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=600&fit=crop"},
-        {"id": "dg", "name": "M. Sadou Diallo", "role": "Directeur Général", "bio": "Pilote la stratégie éditoriale et le développement de la station.", "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop"},
+        {"id": "pdg", "name": "M. Sidi Diallo", "role": "Président Directeur Général", "bio": "Président fondateur de Fraternité Médias.", "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=600&fit=crop"},
+        {"id": "dg", "name": "M. Sadou Diallo", "role": "Directeur Général", "bio": "Pilote la stratégie éditoriale et le développement du média.", "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop"},
         {"id": "redac", "name": "M. Lougmane Diallo", "role": "Rédacteur en Chef", "bio": "Responsable de l'information et de la ligne éditoriale.", "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&h=600&fit=crop"},
         {"id": "tech", "name": "Mme Fatoumata Binta Keita", "role": "Responsable Technique", "bio": "Supervise l'antenne, le streaming et l'infrastructure technique.", "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=600&fit=crop"},
     ]
@@ -462,16 +462,16 @@ async def get_team():
 @api.get("/station")
 async def get_station():
     return {
-        "name": "Radio Fraternité FM Mamou",
-        "short_name": "Fraternité FM",
+        "name": "Fraternité Médias",
+        "short_name": "Fraternité Médias",
         "frequency": "94.9 MHz",
         "city": "Mamou",
         "country": "Guinée",
         "type": "Radio communautaire",
-        "about": "Radio Fraternité FM Mamou est une radio communautaire émettant sur 94.9 MHz depuis Mamou en Guinée. Nous informons, éduquons et divertissons nos auditeurs dans le respect des valeurs de fraternité et de cohésion sociale.",
+        "about": "Fraternité Médias est une radio communautaire émettant sur 94.9 MHz depuis Mamou en Guinée. Nous informons, éduquons et divertissons nos auditeurs dans le respect des valeurs de fraternité et de cohésion sociale.",
         "phones": ["+224 629 020 259", "+224 610 532 824"],
         "whatsapp": ["+224 629 020 259", "+224 610 532 824"],
-        "email": "contact@fraternitefm-mamou.com",
+        "email": "contact@fraternitemedias.com",
         "address": "Mamou, République de Guinée",
         "social": {
             "facebook": "https://facebook.com/",

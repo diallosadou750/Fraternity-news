@@ -32,7 +32,7 @@ const RadioPage = () => {
     } else {
       play({
         url: streams.radio.url,
-        title: liveProgram?.title || streams.radio.current_show || "Fraternité FM",
+        title: liveProgram?.title || streams.radio.current_show || "Fraternité Médias",
         subtitle: liveProgram?.host
           ? `Animé par ${liveProgram.host} · 94.9 MHz`
           : "94.9 MHz",
@@ -50,7 +50,7 @@ const RadioPage = () => {
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-4">
               <Radio className="w-8 h-8 text-amber-500" />
-              <h1 className="text-4xl font-bold text-white">Fraternité FM 94.9</h1>
+              <h1 className="text-4xl font-bold text-white">Fraternité Médias 94.9</h1>
             </div>
             <p className="text-white/60 text-lg">
               La voix de Mamou et de la Moyenne-Guinée, 24h/24 en direct.
