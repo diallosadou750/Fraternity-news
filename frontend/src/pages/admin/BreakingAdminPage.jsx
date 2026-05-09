@@ -87,7 +87,7 @@ const BreakingAdminPage = () => {
       {stats && (
         <>
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-3">
-            <BarChart3 className="w-6 h-6 text-amber-500" />
+            <BarChart3 className="w-6 h-6 text-emerald-500" />
             Analytics détaillés
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -103,11 +103,11 @@ const BreakingAdminPage = () => {
               <div className="space-y-2">
                 {stats.top_articles.map((a, i) => (
                   <div key={a.id} className="flex items-center gap-3 p-2 hover:bg-white/5 rounded-lg">
-                    <span className="w-6 h-6 bg-amber-500/20 text-amber-500 rounded-full flex items-center justify-center text-xs font-bold">
+                    <span className="w-6 h-6 bg-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center text-xs font-bold">
                       {i + 1}
                     </span>
                     <p className="text-white/80 text-sm flex-1 line-clamp-1">{a.title}</p>
-                    <span className="text-amber-500 font-bold text-sm">{a.views}</span>
+                    <span className="text-emerald-500 font-bold text-sm">{a.views}</span>
                   </div>
                 ))}
               </div>
@@ -129,7 +129,7 @@ const BreakingAdminPage = () => {
                       </div>
                       <div className="h-2 bg-white/5 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-amber-500 to-orange-600"
+                          className="h-full bg-gradient-to-r from-emerald-500 to-amber-600"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -147,7 +147,7 @@ const BreakingAdminPage = () => {
 
 const StatCard = ({ icon: Icon, label, value, highlight }) => (
   <div className={`bg-white/5 border rounded-2xl p-4 ${highlight && value > 0 ? "border-red-500/50" : "border-white/10"}`}>
-    <Icon className={`w-5 h-5 ${highlight && value > 0 ? "text-red-400" : "text-amber-500"} mb-2`} />
+    <Icon className={`w-5 h-5 ${highlight && value > 0 ? "text-red-400" : "text-emerald-500"} mb-2`} />
     <p className="text-white/60 text-xs">{label}</p>
     <p className="text-white text-2xl font-bold mt-1">{value ?? 0}</p>
   </div>

@@ -42,7 +42,7 @@ const ContactPage = () => {
         <div className="max-w-6xl mx-auto px-4">
           <div className="mb-8">
             <h1 className="text-4xl font-bold text-white flex items-center gap-3">
-              <span className="w-2 h-10 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
+              <span className="w-2 h-10 bg-gradient-to-b from-emerald-500 to-amber-600 rounded-full" />
               Contact
             </h1>
             <p className="text-white/60 mt-2 text-lg">
@@ -80,18 +80,18 @@ const ContactPage = () => {
               </a>
 
               <div className="bg-white/5 rounded-2xl p-5">
-                <Mail className="w-6 h-6 text-amber-500 mb-3" />
+                <Mail className="w-6 h-6 text-emerald-500 mb-3" />
                 <h3 className="text-white font-bold mb-1">Email</h3>
                 <a
                   href="mailto:contact@fraternitefm-mamou.com"
-                  className="text-white/60 hover:text-amber-500 text-sm transition-colors break-all"
+                  className="text-white/60 hover:text-emerald-500 text-sm transition-colors break-all"
                 >
                   contact@fraternitefm-mamou.com
                 </a>
               </div>
 
               <div className="bg-white/5 rounded-2xl p-5">
-                <MapPin className="w-6 h-6 text-amber-500 mb-3" />
+                <MapPin className="w-6 h-6 text-emerald-500 mb-3" />
                 <h3 className="text-white font-bold mb-1">Studios</h3>
                 <p className="text-white/60 text-sm">
                   Mamou, Moyenne-Guinée
@@ -135,7 +135,7 @@ const ContactPage = () => {
                   placeholder="Nom complet"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
                 />
                 <input
                   required
@@ -144,7 +144,7 @@ const ContactPage = () => {
                   placeholder="Email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <input
@@ -153,7 +153,7 @@ const ContactPage = () => {
                 placeholder="Sujet"
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
               />
               <textarea
                 required
@@ -162,7 +162,7 @@ const ContactPage = () => {
                 placeholder="Votre message..."
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500 resize-none"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 resize-none"
               />
               <button
                 type="submit"

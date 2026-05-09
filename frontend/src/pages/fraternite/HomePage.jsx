@@ -98,7 +98,7 @@ const HomePage = () => {
                   key={cat.slug}
                   to={`/category/${cat.slug}`}
                   data-testid={`category-link-${cat.slug}`}
-                  className="group bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-500/30 rounded-xl p-4 text-center transition-all"
+                  className="group bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-500/30 rounded-xl p-4 text-center transition-all"
                 >
                   <span className="text-white/80 group-hover:text-white font-medium text-sm">
                     {cat.name}
@@ -151,7 +151,7 @@ const HomePage = () => {
           </div>
         </section>
 
-        <section className="py-16 bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20">
+        <section className="py-16 bg-gradient-to-r from-emerald-600/20 via-amber-600/20 to-emerald-600/20">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Fraternité Médias · 94.9 MHz
@@ -164,7 +164,7 @@ const HomePage = () => {
               <Link
                 to="/radio"
                 data-testid="cta-radio-btn"
-                className="flex items-center gap-2 px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
+                className="flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors"
               >
                 <Play className="w-5 h-5" fill="white" />
                 Écouter en direct

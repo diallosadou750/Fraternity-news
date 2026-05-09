@@ -10,7 +10,7 @@ export const SectionHeader = ({ title, subtitle, link, linkText = "Tout voir" })
   <div className="flex items-end justify-between mb-8">
     <div>
       <h2 className="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
-        <span className="w-1.5 h-8 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
+        <span className="w-1.5 h-8 bg-gradient-to-b from-emerald-500 to-amber-600 rounded-full" />
         {title}
       </h2>
       {subtitle && <p className="text-white/60 mt-1">{subtitle}</p>}
@@ -18,7 +18,7 @@ export const SectionHeader = ({ title, subtitle, link, linkText = "Tout voir" })
     {link && (
       <Link
         to={link}
-        className="flex items-center gap-1 text-amber-500 hover:text-amber-400 font-medium transition-colors"
+        className="flex items-center gap-1 text-emerald-500 hover:text-emerald-400 font-medium transition-colors"
       >
         {linkText}
         <ChevronRight className="w-4 h-4" />
@@ -29,10 +29,10 @@ export const SectionHeader = ({ title, subtitle, link, linkText = "Tout voir" })
 
 // Breaking News Ticker
 export const BreakingNewsTicker = ({ items }) => (
-  <div className="bg-amber-500/10 border-y border-amber-500/20">
+  <div className="bg-emerald-500/10 border-y border-emerald-500/20">
     <div className="max-w-7xl mx-auto px-4 py-3">
       <div className="flex items-center gap-4 overflow-x-auto scrollbar-hide">
-        <span className="flex-shrink-0 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded">
+        <span className="flex-shrink-0 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded">
           FLASH INFO
         </span>
         <div className="flex items-center gap-4">
@@ -40,7 +40,7 @@ export const BreakingNewsTicker = ({ items }) => (
             <React.Fragment key={item.id}>
               <Link
                 to={`/category/${item.slug}`}
-                className="text-white/80 hover:text-amber-500 text-sm font-medium whitespace-nowrap transition-colors"
+                className="text-white/80 hover:text-emerald-500 text-sm font-medium whitespace-nowrap transition-colors"
               >
                 {item.title}
               </Link>
@@ -64,7 +64,7 @@ export const LiveRadioWidget = () => (
     </div>
     
     <div className="flex items-center gap-4 mb-6">
-      <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center">
+      <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-xl flex items-center justify-center">
         <Radio className="w-8 h-8 text-white" />
       </div>
       <div>
@@ -75,7 +75,7 @@ export const LiveRadioWidget = () => (
 
     <Link
       to="/radio"
-      className="flex items-center justify-center gap-2 w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
+      className="flex items-center justify-center gap-2 w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors"
     >
       <Play className="w-5 h-5" fill="white" />
       Écouter la radio
@@ -102,12 +102,12 @@ export const LiveTVWidget = () => (
 
     <div className="absolute bottom-0 left-0 right-0 p-4">
       <div className="flex items-center gap-3 mb-3">
-        <Tv className="w-5 h-5 text-amber-500" />
+        <Tv className="w-5 h-5 text-emerald-500" />
         <span className="text-white font-bold">{liveStreams.tv.currentShow}</span>
       </div>
       <Link
         to="/tv"
-        className="flex items-center justify-center gap-2 w-full py-2.5 bg-white/20 hover:bg-amber-500 backdrop-blur-sm text-white font-semibold rounded-xl transition-all"
+        className="flex items-center justify-center gap-2 w-full py-2.5 bg-white/20 hover:bg-emerald-500 backdrop-blur-sm text-white font-semibold rounded-xl transition-all"
       >
         <Play className="w-4 h-4" fill="white" />
         Regarder
@@ -123,7 +123,7 @@ export const ScheduleWidget = ({ limit = 6 }) => {
   return (
     <div className="bg-white/5 rounded-2xl p-6">
       <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
-        <Clock className="w-5 h-5 text-amber-500" />
+        <Clock className="w-5 h-5 text-emerald-500" />
         Programme du jour
       </h3>
       <div className="space-y-3">
@@ -136,12 +136,12 @@ export const ScheduleWidget = ({ limit = 6 }) => {
             <div 
               key={index}
               className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${
-                isNow ? 'bg-amber-500/20 border border-amber-500/30' : 
+                isNow ? 'bg-emerald-500/20 border border-emerald-500/30' : 
                 isPast ? 'opacity-50' : 'hover:bg-white/5'
               }`}
             >
               <span className={`text-sm font-mono ${
-                isNow ? 'text-amber-500' : 'text-white/60'
+                isNow ? 'text-emerald-500' : 'text-white/60'
               }`}>
                 {item.time}
               </span>
@@ -150,8 +150,8 @@ export const ScheduleWidget = ({ limit = 6 }) => {
                   {item.program}
                 </p>
               </div>
-              {item.type === 'tv' && <Tv className="w-4 h-4 text-amber-500" />}
-              {item.type === 'radio' && <Radio className="w-4 h-4 text-amber-500" />}
+              {item.type === 'tv' && <Tv className="w-4 h-4 text-emerald-500" />}
+              {item.type === 'radio' && <Radio className="w-4 h-4 text-emerald-500" />}
               {item.isLive && (
                 <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
               )}
@@ -161,7 +161,7 @@ export const ScheduleWidget = ({ limit = 6 }) => {
       </div>
       <Link
         to="/programmes"
-        className="flex items-center justify-center gap-1 w-full mt-4 py-2.5 text-amber-500 hover:text-amber-400 font-medium transition-colors"
+        className="flex items-center justify-center gap-1 w-full mt-4 py-2.5 text-emerald-500 hover:text-emerald-400 font-medium transition-colors"
       >
         Voir tout le programme
         <ChevronRight className="w-4 h-4" />
@@ -183,7 +183,7 @@ export const TrendingTopics = () => {
   return (
     <div className="bg-white/5 rounded-2xl p-6">
       <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
-        <TrendingUp className="w-5 h-5 text-amber-500" />
+        <TrendingUp className="w-5 h-5 text-emerald-500" />
         Tendances
       </h3>
       <div className="flex flex-wrap gap-2">
@@ -191,7 +191,7 @@ export const TrendingTopics = () => {
           <Link
             key={index}
             to={`/search?q=${encodeURIComponent(topic)}`}
-            className="px-4 py-2 bg-white/5 hover:bg-amber-500/20 text-white/80 hover:text-white text-sm rounded-full transition-colors"
+            className="px-4 py-2 bg-white/5 hover:bg-emerald-500/20 text-white/80 hover:text-white text-sm rounded-full transition-colors"
           >
             #{topic.replace(/\s+/g, '')}
           </Link>

@@ -58,12 +58,20 @@ const Header = () => {
       isScrolled ? 'bg-[#0a0a0f]/95 backdrop-blur-lg shadow-xl' : 'bg-transparent'
     }`}>
       {/* Top bar - Live Radio */}
-      <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500">
-        <div className="max-w-7xl mx-auto px-4">
+      {/* Top bar — Tricolor Guinée 🇬🇳 with dark overlay for readability */}
+      <div
+        className="relative"
+        style={{
+          background:
+            "linear-gradient(90deg, #CE1126 0%, #CE1126 33%, #FCD116 33%, #FCD116 66%, #009460 66%)",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="relative max-w-7xl mx-auto px-4">
           <div className="flex items-center gap-3 h-10">
             <button 
               onClick={toggleRadio}
-              className="flex items-center gap-2 text-white hover:text-white/80 transition-colors group flex-shrink-0"
+              className="flex items-center gap-2 text-white hover:text-white/90 transition-colors group flex-shrink-0"
               data-testid="header-listen-btn"
             >
               <span className="relative flex items-center justify-center w-6 h-6">
@@ -73,26 +81,24 @@ const Header = () => {
                   <Play className="w-4 h-4 ml-0.5" />
                 )}
                 {radioActive && (
-                  <span className="absolute inset-0 bg-white/30 rounded-full animate-ping" />
+                  <span className="absolute inset-0 bg-white/40 rounded-full animate-ping" />
                 )}
               </span>
-              <span className="text-sm font-semibold whitespace-nowrap">Écouter · 94.9 FM</span>
+              <span className="text-sm font-semibold whitespace-nowrap drop-shadow-sm">Écouter · 94.9 FM</span>
               {radioActive && (
-                <span className="hidden sm:flex items-center gap-1 text-xs bg-white/20 px-2 py-0.5 rounded-full whitespace-nowrap">
+                <span className="hidden sm:flex items-center gap-1 text-xs bg-white/25 px-2 py-0.5 rounded-full whitespace-nowrap">
                   <Volume2 className="w-3 h-3" />
                   En direct
                 </span>
               )}
             </button>
 
-            {/* Separator */}
-            <span className="hidden md:block w-px h-5 bg-white/30 flex-shrink-0" />
+            <span className="hidden md:block w-px h-5 bg-white/40 flex-shrink-0" />
 
-            {/* Flash info ticker — occupies remaining space */}
             <HeaderFlashTicker />
 
             <div className="hidden md:flex items-center gap-4 text-white text-xs flex-shrink-0">
-              <button className="flex items-center gap-1 hover:text-white/80 transition-colors">
+              <button className="flex items-center gap-1 hover:text-white/90 transition-colors">
                 <Globe className="w-3.5 h-3.5" />
                 FR
                 <ChevronDown className="w-3 h-3" />
@@ -109,7 +115,7 @@ const Header = () => {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <div className="relative">
-                <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center transform group-hover:scale-105 transition-transform shadow-lg shadow-amber-500/25">
+                <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-xl flex items-center justify-center transform group-hover:scale-105 transition-transform shadow-lg shadow-emerald-500/25">
                   <span className="text-white font-black text-lg">FM</span>
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-[#0a0a0f] flex items-center justify-center">
@@ -118,7 +124,7 @@ const Header = () => {
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-white font-bold text-xl leading-tight">Fraternité Médias</h1>
-                <p className="text-amber-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
+                <p className="text-emerald-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
               </div>
             </Link>
 
@@ -133,7 +139,7 @@ const Header = () => {
                     to={item.path}
                     className={`px-4 py-2 text-sm font-medium rounded-lg flex items-center gap-1.5 transition-all duration-200 ${
                       isActive 
-                        ? 'text-amber-500 bg-amber-500/10' 
+                        ? 'text-emerald-500 bg-emerald-500/10' 
                         : 'text-white/80 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -153,7 +159,7 @@ const Header = () => {
                     <input
                       type="text"
                       placeholder="Rechercher..."
-                      className="w-48 md:w-64 px-4 py-2 pr-10 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder-white/50 focus:outline-none focus:border-amber-500 focus:bg-white/15"
+                      className="w-48 md:w-64 px-4 py-2 pr-10 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder-white/50 focus:outline-none focus:border-emerald-500 focus:bg-white/15"
                       autoFocus
                     />
                     <button
@@ -176,7 +182,7 @@ const Header = () => {
               {/* Notifications */}
               <button className="p-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors relative">
                 <Bell className="w-5 h-5" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full" />
               </button>
 
               {/* Mobile menu button */}
@@ -206,7 +212,7 @@ const Header = () => {
                     onClick={() => setIsMenuOpen(false)}
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
                       isActive 
-                        ? 'text-amber-500 bg-amber-500/10' 
+                        ? 'text-emerald-500 bg-emerald-500/10' 
                         : 'text-white/80 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -220,7 +226,7 @@ const Header = () => {
               <Link
                 to="/admin"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 text-amber-500 font-medium"
+                className="flex items-center gap-3 px-4 py-3 text-emerald-500 font-medium"
               >
                 <User className="w-5 h-5" />
                 Espace Administration

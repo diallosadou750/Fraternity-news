@@ -36,7 +36,7 @@ const VideosPage = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-4">
-              <Video className="w-8 h-8 text-amber-500" />
+              <Video className="w-8 h-8 text-emerald-500" />
               <h1 className="text-4xl font-bold text-white">Vidéos</h1>
             </div>
             <p className="text-white/60 text-lg">
@@ -67,7 +67,7 @@ const VideosPage = () => {
               onClick={() => setFilter("all")}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 filter === "all"
-                  ? "bg-amber-500 text-white"
+                  ? "bg-emerald-500 text-white"
                   : "bg-white/5 text-white/70 hover:bg-white/10"
               }`}
             >
@@ -79,7 +79,7 @@ const VideosPage = () => {
                 onClick={() => setFilter(c.slug)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   filter === c.slug
-                    ? "bg-amber-500 text-white"
+                    ? "bg-emerald-500 text-white"
                     : "bg-white/5 text-white/70 hover:bg-white/10"
                 }`}
               >
@@ -109,7 +109,7 @@ const VideosPage = () => {
                     className="w-full aspect-video object-cover transform group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-                    <div className="w-14 h-14 bg-amber-500 rounded-full flex items-center justify-center transform group-hover:scale-110 transition-transform shadow-lg">
+                    <div className="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center transform group-hover:scale-110 transition-transform shadow-lg">
                       <Play className="w-6 h-6 text-white ml-1" fill="white" />
                     </div>
                   </div>
@@ -117,10 +117,10 @@ const VideosPage = () => {
                     {v.duration}
                   </span>
                 </div>
-                <span className="text-amber-500 text-xs font-semibold uppercase tracking-wide">
+                <span className="text-emerald-500 text-xs font-semibold uppercase tracking-wide">
                   {v.category}
                 </span>
-                <h3 className="text-white font-semibold text-base leading-tight mt-1 group-hover:text-amber-400 transition-colors line-clamp-2">
+                <h3 className="text-white font-semibold text-base leading-tight mt-1 group-hover:text-emerald-400 transition-colors line-clamp-2">
                   {v.title}
                 </h3>
                 <span className="text-white/50 text-xs mt-1.5 block">

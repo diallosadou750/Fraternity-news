@@ -71,7 +71,7 @@ const AudioPlayer = ({ streamUrl, title, host, image, isLive = true }) => {
       {[...Array(12)].map((_, i) => (
         <div
           key={i}
-          className={`w-1 bg-gradient-to-t from-amber-500 to-orange-400 rounded-full transition-all duration-150 ${
+          className={`w-1 bg-gradient-to-t from-emerald-500 to-orange-400 rounded-full transition-all duration-150 ${
             isPlaying ? 'animate-pulse' : ''
           }`}
           style={{
@@ -109,7 +109,7 @@ const AudioPlayer = ({ streamUrl, title, host, image, isLive = true }) => {
         {/* Title overlay */}
         <div className="absolute bottom-4 left-4 right-4">
           <div className="flex items-center gap-3">
-            <Radio className="w-6 h-6 text-amber-500" />
+            <Radio className="w-6 h-6 text-emerald-500" />
             <div>
               <h3 className="text-white font-bold text-lg">{title}</h3>
               {host && <p className="text-white/60 text-sm">Animé par {host}</p>}
@@ -136,7 +136,7 @@ const AudioPlayer = ({ streamUrl, title, host, image, isLive = true }) => {
           <button
             onClick={togglePlay}
             disabled={isLoading}
-            className="w-16 h-16 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-amber-500/30 transition-all transform hover:scale-105 disabled:opacity-70"
+            className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-amber-600 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-emerald-500/30 transition-all transform hover:scale-105 disabled:opacity-70"
           >
             {isLoading ? (
               <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -170,14 +170,14 @@ const AudioPlayer = ({ streamUrl, title, host, image, isLive = true }) => {
             step="0.1"
             value={volume}
             onChange={handleVolumeChange}
-            className="w-32 accent-amber-500"
+            className="w-32 accent-emerald-500"
           />
           <span className="text-white/40 text-sm w-10">{Math.round(volume * 100)}%</span>
         </div>
 
         {/* Status */}
         {isPlaying && (
-          <p className="text-center text-amber-500 text-sm mt-4 animate-pulse">
+          <p className="text-center text-emerald-500 text-sm mt-4 animate-pulse">
             ♪ Diffusion en cours...
           </p>
         )}

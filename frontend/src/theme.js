@@ -9,12 +9,12 @@ export const THEMES = {
   // 🟠 Palette actuelle — énergique panafricaine (or / orange)
   amber: {
     name: "Amber / Orange (actuel)",
-    from: "from-amber-600",
-    via: "via-amber-500",
-    to: "to-orange-500",
-    accent: "amber-500",
-    accentHex: "#f59e0b",
-    gradient: "from-amber-500 to-orange-600",
+    from: "from-emerald-600",
+    via: "via-emerald-500",
+    to: "to-amber-500",
+    accent: "emerald-500",
+    accentHex: "#10b981",
+    gradient: "from-emerald-500 to-amber-600",
   },
 
   // 🔴 Palette news classique — BBC / Le Monde
@@ -44,10 +44,10 @@ export const THEMES = {
     name: "Émeraude / Or",
     from: "from-emerald-700",
     via: "via-emerald-600",
-    to: "to-amber-500",
+    to: "to-emerald-500",
     accent: "emerald-400",
     accentHex: "#10b981",
-    gradient: "from-emerald-500 to-amber-500",
+    gradient: "from-emerald-500 to-emerald-500",
   },
 
   // 🌊 Palette cyan-purple — moderne tech-media

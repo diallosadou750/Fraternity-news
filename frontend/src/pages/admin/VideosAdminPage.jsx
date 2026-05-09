@@ -57,14 +57,14 @@ const VideosAdminPage = () => {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <VideoIcon className="w-8 h-8 text-amber-500" />
+            <VideoIcon className="w-8 h-8 text-emerald-500" />
             Vidéos
           </h1>
           <p className="text-white/60 mt-1">{items.length} vidéo(s)</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all"
+          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
         >
           <Plus className="w-4 h-4" />
           Nouvelle vidéo
@@ -82,26 +82,26 @@ const VideosAdminPage = () => {
               placeholder="Titre"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
             <input
               required
               placeholder="Durée (ex: 12:30)"
               value={form.duration}
               onChange={(e) => setForm({ ...form, duration: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
             <input
               required
               placeholder="URL miniature"
               value={form.thumbnail}
               onChange={(e) => setForm({ ...form, thumbnail: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
             <select
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-emerald-500"
             >
               {categories.map((c) => (
                 <option key={c.slug} value={c.slug} className="bg-[#0a0a0f]">
@@ -114,13 +114,13 @@ const VideosAdminPage = () => {
               placeholder="URL vidéo (HLS .m3u8 ou .mp4)"
               value={form.video_url}
               onChange={(e) => setForm({ ...form, video_url: e.target.value })}
-              className="md:col-span-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="md:col-span-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
           </div>
           <div className="flex gap-3">
             <button
               type="submit"
-              className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
+              className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors"
             >
               Créer
             </button>
@@ -140,7 +140,7 @@ const VideosAdminPage = () => {
           <div key={v.id} className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
             <img src={v.thumbnail} alt={v.title} className="w-full aspect-video object-cover" />
             <div className="p-5">
-              <span className="text-amber-500 text-xs uppercase tracking-wide font-semibold">
+              <span className="text-emerald-500 text-xs uppercase tracking-wide font-semibold">
                 {v.category}
               </span>
               <h3 className="text-white font-bold mt-1 line-clamp-2">{v.title}</h3>

@@ -6,7 +6,7 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
   const Tag = ({ tag, type }) => {
     const styles = {
       live: 'bg-red-500 text-white animate-pulse',
-      default: 'bg-amber-500/20 text-amber-500'
+      default: 'bg-emerald-500/20 text-emerald-500'
     };
     return (
       <span className={`text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide ${styles[type] || styles.default}`}>
@@ -32,7 +32,7 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
               {article.tag && <Tag tag={article.tag} type={article.tagColor} />}
               <span className="text-white/70 text-sm font-medium">{article.category}</span>
             </div>
-            <h2 className="text-white text-2xl md:text-4xl font-bold leading-tight mb-4 group-hover:text-amber-400 transition-colors">
+            <h2 className="text-white text-2xl md:text-4xl font-bold leading-tight mb-4 group-hover:text-emerald-400 transition-colors">
               {article.title}
             </h2>
             {article.excerpt && (
@@ -68,16 +68,16 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
             className="w-full aspect-video object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-300"
           />
           {article.hasAudio && (
-            <div className="absolute bottom-2 left-2 bg-amber-500 p-1.5 rounded-full">
+            <div className="absolute bottom-2 left-2 bg-emerald-500 p-1.5 rounded-full">
               <Volume2 className="w-3 h-3 text-white" />
             </div>
           )}
         </div>
         <div className="flex flex-col justify-center min-w-0 py-1">
-          <span className="text-amber-500 text-xs font-semibold uppercase tracking-wide mb-1">
+          <span className="text-emerald-500 text-xs font-semibold uppercase tracking-wide mb-1">
             {article.category}
           </span>
-          <h3 className="text-white font-semibold text-sm md:text-base leading-tight group-hover:text-amber-400 transition-colors line-clamp-2">
+          <h3 className="text-white font-semibold text-sm md:text-base leading-tight group-hover:text-emerald-400 transition-colors line-clamp-2">
             {article.title}
           </h3>
           <span className="text-white/50 text-xs mt-2">{article.date}</span>
@@ -96,7 +96,7 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
             className="w-full aspect-video object-cover transform group-hover:scale-105 transition-transform duration-300"
           />
           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-            <div className="w-14 h-14 bg-amber-500 rounded-full flex items-center justify-center transform group-hover:scale-110 transition-transform shadow-lg">
+            <div className="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center transform group-hover:scale-110 transition-transform shadow-lg">
               <Play className="w-6 h-6 text-white ml-1" fill="white" />
             </div>
           </div>
@@ -106,10 +106,10 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
             </span>
           )}
         </div>
-        <span className="text-amber-500 text-xs font-semibold uppercase tracking-wide">
+        <span className="text-emerald-500 text-xs font-semibold uppercase tracking-wide">
           {article.category}
         </span>
-        <h3 className="text-white font-semibold text-base leading-tight mt-1 group-hover:text-amber-400 transition-colors line-clamp-2">
+        <h3 className="text-white font-semibold text-base leading-tight mt-1 group-hover:text-emerald-400 transition-colors line-clamp-2">
           {article.title}
         </h3>
         {article.views && (
@@ -134,15 +134,15 @@ const ArticleCard = ({ article, variant = 'default', className = '' }) => {
           </div>
         )}
         {article.hasAudio && (
-          <div className="absolute bottom-3 left-3 bg-amber-500 p-2 rounded-full">
+          <div className="absolute bottom-3 left-3 bg-emerald-500 p-2 rounded-full">
             <Volume2 className="w-4 h-4 text-white" />
           </div>
         )}
       </div>
-      <span className="text-amber-500 text-xs font-semibold uppercase tracking-wide">
+      <span className="text-emerald-500 text-xs font-semibold uppercase tracking-wide">
         {article.category}
       </span>
-      <h3 className="text-white font-semibold text-lg leading-tight mt-1 group-hover:text-amber-400 transition-colors line-clamp-2">
+      <h3 className="text-white font-semibold text-lg leading-tight mt-1 group-hover:text-emerald-400 transition-colors line-clamp-2">
         {article.title}
       </h3>
       <div className="flex items-center gap-3 mt-2 text-white/50 text-xs">

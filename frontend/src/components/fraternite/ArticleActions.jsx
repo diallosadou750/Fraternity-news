@@ -73,7 +73,7 @@ const ArticleActions = ({ article }) => {
         data-testid="tts-btn"
         className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
           isSpeaking
-            ? "bg-amber-500 text-white"
+            ? "bg-emerald-500 text-white"
             : "bg-white/5 text-white/80 hover:bg-white/10"
         }`}
       >

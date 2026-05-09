@@ -26,7 +26,7 @@ const ProgrammesPage = () => {
         <div className="max-w-5xl mx-auto px-4">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-4">
-              <Calendar className="w-8 h-8 text-amber-500" />
+              <Calendar className="w-8 h-8 text-emerald-500" />
               <h1 className="text-4xl font-bold text-white">Grille des programmes</h1>
             </div>
             <p className="text-white/60 text-lg">
@@ -47,7 +47,7 @@ const ProgrammesPage = () => {
                   onClick={() => setType(t.v)}
                   className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                     type === t.v
-                      ? "bg-amber-500 text-white"
+                      ? "bg-emerald-500 text-white"
                       : "bg-white/5 text-white/70 hover:bg-white/10"
                   }`}
                 >
@@ -64,7 +64,7 @@ const ProgrammesPage = () => {
                 key={p.id}
                 className="flex items-center gap-4 bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition-colors"
               >
-                <div className="text-amber-500 font-mono text-lg w-32 flex-shrink-0 flex items-center gap-2">
+                <div className="text-emerald-500 font-mono text-lg w-32 flex-shrink-0 flex items-center gap-2">
                   <Clock className="w-4 h-4" />
                   {p.time_start}
                 </div>
@@ -77,9 +77,9 @@ const ProgrammesPage = () => {
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-white font-bold">{p.title}</h3>
                     {p.type === "radio" ? (
-                      <Radio className="w-4 h-4 text-amber-500" />
+                      <Radio className="w-4 h-4 text-emerald-500" />
                     ) : (
-                      <Tv className="w-4 h-4 text-amber-500" />
+                      <Tv className="w-4 h-4 text-emerald-500" />
                     )}
                     {p.is_live && (
                       <span className="text-xs bg-red-600 text-white px-2 py-0.5 rounded-full font-bold">

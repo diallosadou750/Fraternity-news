@@ -114,7 +114,7 @@ const VideoPlayer = ({ src, poster, title, isLive = false, autoPlay = false }) =
         <div className="absolute inset-0 flex items-center justify-center bg-black/40">
           <button
             onClick={togglePlay}
-            className="w-20 h-20 bg-amber-500 hover:bg-amber-600 rounded-full flex items-center justify-center transition-all transform hover:scale-110 shadow-2xl"
+            className="w-20 h-20 bg-emerald-500 hover:bg-emerald-600 rounded-full flex items-center justify-center transition-all transform hover:scale-110 shadow-2xl"
           >
             <Play className="w-8 h-8 text-white ml-1" fill="white" />
           </button>
@@ -130,7 +130,7 @@ const VideoPlayer = ({ src, poster, title, isLive = false, autoPlay = false }) =
             onClick={handleProgressClick}
           >
             <div 
-              className="h-full bg-amber-500 rounded-full relative"
+              className="h-full bg-emerald-500 rounded-full relative"
               style={{ width: `${progress}%` }}
             >
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover/progress:opacity-100 transition-opacity" />
@@ -140,12 +140,12 @@ const VideoPlayer = ({ src, poster, title, isLive = false, autoPlay = false }) =
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button onClick={togglePlay} className="text-white hover:text-amber-500 transition-colors">
+            <button onClick={togglePlay} className="text-white hover:text-emerald-500 transition-colors">
               {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6" />}
             </button>
 
             <div className="flex items-center gap-2 group/volume">
-              <button onClick={toggleMute} className="text-white hover:text-amber-500 transition-colors">
+              <button onClick={toggleMute} className="text-white hover:text-emerald-500 transition-colors">
                 {isMuted || volume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
               </button>
               <input
@@ -155,7 +155,7 @@ const VideoPlayer = ({ src, poster, title, isLive = false, autoPlay = false }) =
                 step="0.1"
                 value={volume}
                 onChange={handleVolumeChange}
-                className="w-0 group-hover/volume:w-20 transition-all duration-300 accent-amber-500"
+                className="w-0 group-hover/volume:w-20 transition-all duration-300 accent-emerald-500"
               />
             </div>
 

@@ -35,7 +35,7 @@ const Footer = () => {
   return (
     <footer className="bg-[#0a0a0f] border-t border-white/10">
       {/* Newsletter Section */}
-      <div className="bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20">
+      <div className="bg-gradient-to-r from-emerald-600/20 via-amber-600/20 to-emerald-600/20">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
@@ -50,13 +50,13 @@ const Footer = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Votre adresse email"
                 data-testid="newsletter-email"
-                className="flex-1 md:w-72 px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-amber-500"
+                className="flex-1 md:w-72 px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-emerald-500"
               />
               <button
                 type="submit"
                 disabled={subLoading}
                 data-testid="newsletter-submit"
-                className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all disabled:opacity-60"
+                className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all disabled:opacity-60"
               >
                 {subLoading ? '...' : "S'abonner"}
               </button>
@@ -71,27 +71,27 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/25">
+              <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
                 <span className="text-white font-black text-lg">FM</span>
               </div>
               <div>
                 <h1 className="text-white font-bold text-xl">Fraternité Médias</h1>
-                <p className="text-amber-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
+                <p className="text-emerald-500 text-xs font-medium -mt-0.5">MAMOU · 94.9 MHz</p>
               </div>
             </Link>
             <p className="text-white/60 leading-relaxed mb-6">
               Fraternité Médias — Radio communautaire 94.9 MHz émettant depuis Mamou, République de Guinée. Nous informons, éduquons et divertissons nos auditeurs 24h/24 sur la bande FM et en streaming.
             </p>
             <div className="space-y-3 text-white/60">
-              <a href="mailto:contact@fraternitefm-mamou.com" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
+              <a href="mailto:contact@fraternitefm-mamou.com" className="flex items-center gap-3 hover:text-emerald-500 transition-colors">
                 <Mail className="w-4 h-4" />
                 contact@fraternitefm-mamou.com
               </a>
-              <a href="https://wa.me/224629020259" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
+              <a href="https://wa.me/224629020259" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-emerald-500 transition-colors">
                 <Phone className="w-4 h-4" />
                 +224 629 020 259
               </a>
-              <a href="https://wa.me/224610532824" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-amber-500 transition-colors">
+              <a href="https://wa.me/224610532824" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-emerald-500 transition-colors">
                 <Phone className="w-4 h-4" />
                 +224 610 532 824
               </a>
@@ -111,7 +111,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.url}
-                      className="text-white/60 hover:text-amber-500 transition-colors"
+                      className="text-white/60 hover:text-emerald-500 transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -129,14 +129,14 @@ const Footer = () => {
               to="/radio" 
               className="flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors"
             >
-              <Radio className="w-4 h-4 text-amber-500" />
+              <Radio className="w-4 h-4 text-emerald-500" />
               Écouter la Radio
             </Link>
             <Link 
               to="/tv" 
               className="flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-full transition-colors"
             >
-              <Tv className="w-4 h-4 text-amber-500" />
+              <Tv className="w-4 h-4 text-emerald-500" />
               Regarder la TV
             </Link>
           </div>
@@ -149,7 +149,7 @@ const Footer = () => {
                 <a
                   key={social.name}
                   href={social.url}
-                  className="w-10 h-10 bg-white/5 hover:bg-amber-500 text-white/60 hover:text-white rounded-full flex items-center justify-center transition-all"
+                  className="w-10 h-10 bg-white/5 hover:bg-emerald-500 text-white/60 hover:text-white rounded-full flex items-center justify-center transition-all"
                   aria-label={social.name}
                 >
                   <Icon className="w-5 h-5" />
@@ -163,11 +163,11 @@ const Footer = () => {
             href="/api/rss"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/50 hover:text-amber-500 text-xs transition-colors"
+            className="text-white/50 hover:text-emerald-500 text-xs transition-colors"
           >
             📡 Flux RSS
           </a>
-          <Link to="/favoris" className="text-white/50 hover:text-amber-500 text-xs transition-colors">
+          <Link to="/favoris" className="text-white/50 hover:text-emerald-500 text-xs transition-colors">
             ❤ Mes favoris
           </Link>
         </div>

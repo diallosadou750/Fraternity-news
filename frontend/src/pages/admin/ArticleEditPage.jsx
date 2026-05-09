@@ -142,7 +142,7 @@ const ArticleEditPage = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-12 h-12 border-2 border-amber-500/30 border-t-amber-500 rounded-full animate-spin" />
+        <div className="w-12 h-12 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
       </div>
     );
   }
@@ -152,7 +152,7 @@ const ArticleEditPage = () => {
       <div className="flex items-center justify-between mb-6">
         <Link
           to="/admin/articles"
-          className="flex items-center gap-2 text-white/60 hover:text-amber-500 text-sm transition-colors"
+          className="flex items-center gap-2 text-white/60 hover:text-emerald-500 text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Retour
@@ -172,7 +172,7 @@ const ArticleEditPage = () => {
             type="submit"
             disabled={saving}
             data-testid="article-save-btn"
-            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all disabled:opacity-60"
+            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-amber-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             {saving ? "Enregistrement..." : isNew ? "Créer" : "Enregistrer"}
@@ -251,7 +251,7 @@ const ArticleEditPage = () => {
               data-testid="article-title-input"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-lg focus:outline-none focus:border-amber-500"
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-lg focus:outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -274,7 +274,7 @@ const ArticleEditPage = () => {
               rows={3}
               value={form.excerpt}
               onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 resize-none"
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-emerald-500 resize-none"
             />
           </div>
 
@@ -288,7 +288,7 @@ const ArticleEditPage = () => {
                   type="button"
                   onClick={() => setTab("edit")}
                   className={`px-3 py-1 rounded-md text-xs font-medium ${
-                    tab === "edit" ? "bg-amber-500 text-white" : "text-white/60"
+                    tab === "edit" ? "bg-emerald-500 text-white" : "text-white/60"
                   }`}
                 >
                   Édition
@@ -297,7 +297,7 @@ const ArticleEditPage = () => {
                   type="button"
                   onClick={() => setTab("preview")}
                   className={`px-3 py-1 rounded-md text-xs font-medium ${
-                    tab === "preview" ? "bg-amber-500 text-white" : "text-white/60"
+                    tab === "preview" ? "bg-emerald-500 text-white" : "text-white/60"
                   }`}
                 >
                   Aperçu
@@ -311,7 +311,7 @@ const ArticleEditPage = () => {
                 rows={20}
                 value={form.body}
                 onChange={(e) => setForm({ ...form, body: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white font-mono text-sm focus:outline-none focus:border-amber-500"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white font-mono text-sm focus:outline-none focus:border-emerald-500"
               />
             ) : (
               <div className="bg-white/5 border border-white/10 rounded-xl p-6 prose prose-invert max-w-none article-body min-h-[200px]">
@@ -329,7 +329,7 @@ const ArticleEditPage = () => {
                 type="checkbox"
                 checked={form.published}
                 onChange={(e) => setForm({ ...form, published: e.target.checked })}
-                className="w-4 h-4 accent-amber-500"
+                className="w-4 h-4 accent-emerald-500"
               />
               <span className="text-white/80 text-sm">Publié</span>
             </label>
@@ -338,7 +338,7 @@ const ArticleEditPage = () => {
                 type="checkbox"
                 checked={form.featured}
                 onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                className="w-4 h-4 accent-amber-500"
+                className="w-4 h-4 accent-emerald-500"
               />
               <span className="text-white/80 text-sm">Mettre à la une</span>
             </label>
@@ -352,7 +352,7 @@ const ArticleEditPage = () => {
                 data-testid="article-category-select"
                 value={form.category_slug}
                 onChange={(e) => setForm({ ...form, category_slug: e.target.value })}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
               >
                 {categories.map((c) => (
                   <option key={c.slug} value={c.slug} className="bg-[#0a0a0f]">
@@ -367,7 +367,7 @@ const ArticleEditPage = () => {
                 value={form.author}
                 onChange={(e) => setForm({ ...form, author: e.target.value })}
                 placeholder="Rédaction"
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
               />
             </div>
             <div>
@@ -376,7 +376,7 @@ const ArticleEditPage = () => {
                 value={form.tag}
                 onChange={(e) => setForm({ ...form, tag: e.target.value })}
                 placeholder="EN DIRECT, Événement..."
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
               />
             </div>
             <div>
@@ -386,7 +386,7 @@ const ArticleEditPage = () => {
               <select
                 value={form.tag_color || ""}
                 onChange={(e) => setForm({ ...form, tag_color: e.target.value })}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
               >
                 <option value="" className="bg-[#0a0a0f]">Par défaut</option>
                 <option value="live" className="bg-[#0a0a0f]">Live (rouge)</option>
@@ -399,7 +399,7 @@ const ArticleEditPage = () => {
               <input
                 value={form.read_time}
                 onChange={(e) => setForm({ ...form, read_time: e.target.value })}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
@@ -418,7 +418,7 @@ const ArticleEditPage = () => {
               value={form.image}
               onChange={(e) => setForm({ ...form, image: e.target.value })}
               placeholder="URL de l'image"
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
             />
             <label className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-dashed border-white/20 text-white/70 text-sm rounded-xl cursor-pointer transition-colors">
               <Upload className="w-4 h-4" />

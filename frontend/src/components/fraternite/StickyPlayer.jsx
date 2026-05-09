@@ -9,14 +9,14 @@ const StickyPlayer = () => {
   return (
     <div
       data-testid="sticky-player"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-[#0d0d14]/95 backdrop-blur-xl border-t border-amber-500/30 shadow-2xl"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-[#0d0d14]/95 backdrop-blur-xl border-t border-emerald-500/30 shadow-2xl"
     >
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center gap-4 py-3">
           <button
             onClick={toggle}
             data-testid="sticky-toggle"
-            className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-amber-500/30 transition-all"
+            className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-emerald-500 to-amber-600 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-emerald-500/30 transition-all"
           >
             {loading ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -32,7 +32,7 @@ const StickyPlayer = () => {
               <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
               <span className="text-red-400 text-[10px] font-bold uppercase tracking-wide">Direct</span>
             </div>
-            <Radio className="w-4 h-4 text-amber-500 flex-shrink-0" />
+            <Radio className="w-4 h-4 text-emerald-500 flex-shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="text-white text-sm font-semibold truncate">{currentTrack.title}</p>
               {currentTrack.subtitle && (
@@ -50,7 +50,7 @@ const StickyPlayer = () => {
               step="0.05"
               value={volume}
               onChange={(e) => setVolume(parseFloat(e.target.value))}
-              className="w-24 accent-amber-500"
+              className="w-24 accent-emerald-500"
             />
           </div>
 

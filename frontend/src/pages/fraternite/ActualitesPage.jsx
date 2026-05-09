@@ -39,7 +39,7 @@ const ActualitesPage = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-8">
             <div className="flex items-center gap-2 text-sm text-white/60 mb-4">
-              <Link to="/" className="hover:text-amber-500 transition-colors">
+              <Link to="/" className="hover:text-emerald-500 transition-colors">
                 Accueil
               </Link>
               <span>/</span>
@@ -47,7 +47,7 @@ const ActualitesPage = () => {
               {currentCategory && (
                 <>
                   <span>/</span>
-                  <span className="text-amber-500">{currentCategory.name}</span>
+                  <span className="text-emerald-500">{currentCategory.name}</span>
                 </>
               )}
             </div>
@@ -55,7 +55,7 @@ const ActualitesPage = () => {
               className="text-4xl font-bold text-white flex items-center gap-3"
               data-testid="page-title"
             >
-              <span className="w-2 h-10 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
+              <span className="w-2 h-10 bg-gradient-to-b from-emerald-500 to-amber-600 rounded-full" />
               {currentCategory ? currentCategory.name : "Actualités"}
             </h1>
             <p className="text-white/60 mt-2">
@@ -72,7 +72,7 @@ const ActualitesPage = () => {
                 to="/actualites"
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   !slug
-                    ? "bg-amber-500 text-white"
+                    ? "bg-emerald-500 text-white"
                     : "bg-white/5 text-white/70 hover:bg-white/10"
                 }`}
               >
@@ -84,7 +84,7 @@ const ActualitesPage = () => {
                   to={`/category/${cat.slug}`}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     slug === cat.slug
-                      ? "bg-amber-500 text-white"
+                      ? "bg-emerald-500 text-white"
                       : "bg-white/5 text-white/70 hover:bg-white/10"
                   }`}
                 >
@@ -99,7 +99,7 @@ const ActualitesPage = () => {
                 data-testid="view-mode-grid"
                 className={`p-2 rounded-md transition-colors ${
                   viewMode === "grid"
-                    ? "bg-amber-500 text-white"
+                    ? "bg-emerald-500 text-white"
                     : "text-white/60 hover:text-white"
                 }`}
               >
@@ -110,7 +110,7 @@ const ActualitesPage = () => {
                 data-testid="view-mode-list"
                 className={`p-2 rounded-md transition-colors ${
                   viewMode === "list"
-                    ? "bg-amber-500 text-white"
+                    ? "bg-emerald-500 text-white"
                     : "text-white/60 hover:text-white"
                 }`}
               >

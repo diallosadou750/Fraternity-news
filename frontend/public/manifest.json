@@ -11,7 +11,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#f59e0b",
+  "theme_color": "#10b981",
   "background_color": "#0a0a0f",
   "lang": "fr",
   "categories": ["news", "music", "entertainment"]

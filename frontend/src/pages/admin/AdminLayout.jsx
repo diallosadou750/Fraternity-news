@@ -47,12 +47,12 @@ const AdminLayout = () => {
       {/* Sidebar */}
       <aside className="w-64 bg-[#0d0d14] border-r border-white/10 flex flex-col fixed h-screen">
         <Link to="/admin" className="flex items-center gap-3 px-6 py-5 border-b border-white/10">
-          <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-xl flex items-center justify-center">
             <span className="text-white font-black text-sm">FM</span>
           </div>
           <div>
             <h1 className="text-white font-bold text-sm">Admin</h1>
-            <p className="text-amber-500 text-[10px] font-medium uppercase tracking-wider -mt-0.5">
+            <p className="text-emerald-500 text-[10px] font-medium uppercase tracking-wider -mt-0.5">
               Fraternité Médias
             </p>
           </div>
@@ -70,7 +70,7 @@ const AdminLayout = () => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-amber-500/15 text-amber-500"
+                      ? "bg-emerald-500/15 text-emerald-500"
                       : "text-white/70 hover:text-white hover:bg-white/5"
                   }`
                 }
@@ -84,7 +84,7 @@ const AdminLayout = () => {
 
         <div className="p-4 border-t border-white/10">
           <div className="flex items-center gap-3 px-3 py-2 mb-3 bg-white/5 rounded-xl">
-            <div className="w-9 h-9 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+            <div className="w-9 h-9 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
               {user?.name?.charAt(0) || "U"}
             </div>
             <div className="flex-1 min-w-0">
@@ -99,7 +99,7 @@ const AdminLayout = () => {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-2 text-white/60 hover:text-amber-500 text-sm transition-colors"
+            className="flex items-center gap-2 px-3 py-2 text-white/60 hover:text-emerald-500 text-sm transition-colors"
           >
             <ExternalLink className="w-4 h-4" />
             Voir le site public

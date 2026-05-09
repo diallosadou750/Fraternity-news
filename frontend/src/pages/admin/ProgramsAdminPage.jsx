@@ -75,7 +75,7 @@ const ProgramsAdminPage = () => {
             reset();
             setShowForm(true);
           }}
-          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all"
+          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
         >
           <Plus className="w-4 h-4" />
           Nouveau programme
@@ -96,12 +96,12 @@ const ProgramsAdminPage = () => {
               placeholder="Titre"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
             <select
               value={form.type}
               onChange={(e) => setForm({ ...form, type: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-emerald-500"
             >
               <option value="radio" className="bg-[#0a0a0f]">Radio</option>
               <option value="tv" className="bg-[#0a0a0f]">TV</option>
@@ -111,26 +111,26 @@ const ProgramsAdminPage = () => {
               required
               value={form.time_start}
               onChange={(e) => setForm({ ...form, time_start: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-emerald-500"
             />
             <input
               type="time"
               required
               value={form.time_end}
               onChange={(e) => setForm({ ...form, time_end: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-emerald-500"
             />
             <input
               placeholder="Animateur(rice)"
               value={form.host}
               onChange={(e) => setForm({ ...form, host: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
             <input
               placeholder="URL image"
               value={form.image}
               onChange={(e) => setForm({ ...form, image: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
           </div>
           <textarea
@@ -139,21 +139,21 @@ const ProgramsAdminPage = () => {
             rows={3}
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500 resize-none"
+            className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 resize-none"
           />
           <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
             <input
               type="checkbox"
               checked={form.is_live}
               onChange={(e) => setForm({ ...form, is_live: e.target.checked })}
-              className="w-4 h-4 accent-amber-500"
+              className="w-4 h-4 accent-emerald-500"
             />
             En direct actuellement
           </label>
           <div className="flex gap-3">
             <button
               type="submit"
-              className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
+              className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors"
             >
               {editing ? "Mettre à jour" : "Créer"}
             </button>
@@ -175,11 +175,11 @@ const ProgramsAdminPage = () => {
             <div className="p-5">
               <div className="flex items-center gap-2 mb-2">
                 {p.type === "radio" ? (
-                  <Radio className="w-4 h-4 text-amber-500" />
+                  <Radio className="w-4 h-4 text-emerald-500" />
                 ) : (
-                  <Tv className="w-4 h-4 text-amber-500" />
+                  <Tv className="w-4 h-4 text-emerald-500" />
                 )}
-                <span className="text-amber-500 text-xs font-semibold uppercase">{p.type}</span>
+                <span className="text-emerald-500 text-xs font-semibold uppercase">{p.type}</span>
                 {p.is_live && (
                   <span className="text-xs bg-red-600 text-white px-2 py-0.5 rounded-full font-bold">
                     DIRECT
@@ -207,7 +207,7 @@ const ProgramsAdminPage = () => {
                     });
                     setShowForm(true);
                   }}
-                  className="flex-1 flex items-center justify-center gap-1 px-3 py-2 text-amber-500 hover:bg-amber-500/10 rounded-lg text-sm font-medium transition-colors"
+                  className="flex-1 flex items-center justify-center gap-1 px-3 py-2 text-emerald-500 hover:bg-emerald-500/10 rounded-lg text-sm font-medium transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   Modifier

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 const ROLES = ["admin", "editor", "journalist", "reader"];
 const ROLE_COLORS = {
   admin: "bg-red-500/20 text-red-400",
-  editor: "bg-amber-500/20 text-amber-400",
+  editor: "bg-emerald-500/20 text-emerald-400",
   journalist: "bg-blue-500/20 text-blue-400",
   reader: "bg-white/10 text-white/60",
 };
@@ -71,7 +71,7 @@ const UsersAdminPage = () => {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <Shield className="w-8 h-8 text-amber-500" />
+            <Shield className="w-8 h-8 text-emerald-500" />
             Gestion des utilisateurs & RBAC
           </h1>
           <p className="text-white/60 mt-1">{users.length} utilisateur(s)</p>
@@ -82,7 +82,7 @@ const UsersAdminPage = () => {
             setShowForm(true);
           }}
           data-testid="new-user-btn"
-          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all"
+          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
         >
           <Plus className="w-4 h-4" />
           Nouvel utilisateur
@@ -106,7 +106,7 @@ const UsersAdminPage = () => {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               disabled={!!editing}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500 disabled:opacity-60"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 disabled:opacity-60"
               data-testid="user-email"
             />
             <input
@@ -114,7 +114,7 @@ const UsersAdminPage = () => {
               placeholder="Nom complet"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
               data-testid="user-name"
             />
             <input
@@ -123,13 +123,13 @@ const UsersAdminPage = () => {
               placeholder={editing ? "Nouveau mot de passe (optionnel)" : "Mot de passe"}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
               data-testid="user-password"
             />
             <select
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
+              className="px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-emerald-500"
               data-testid="user-role"
             >
               {ROLES.map((r) => (
@@ -143,7 +143,7 @@ const UsersAdminPage = () => {
             <button
               type="submit"
               data-testid="user-save"
-              className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors"
+              className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors"
             >
               {editing ? "Mettre à jour" : "Créer"}
             </button>
@@ -181,7 +181,7 @@ const UsersAdminPage = () => {
               <tr key={u.id} className="hover:bg-white/5 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-full flex items-center justify-center text-white font-bold">
                       {u.name?.charAt(0)}
                     </div>
                     <div>
@@ -210,7 +210,7 @@ const UsersAdminPage = () => {
                         setForm({ email: u.email, password: "", name: u.name, role: u.role });
                         setShowForm(true);
                       }}
-                      className="p-2 text-amber-500 hover:bg-amber-500/10 rounded-lg transition-colors"
+                      className="p-2 text-emerald-500 hover:bg-emerald-500/10 rounded-lg transition-colors"
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>

@@ -50,7 +50,7 @@ const ArticlesAdminPage = () => {
         <Link
           to="/admin/articles/new"
           data-testid="new-article-btn"
-          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all"
+          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
         >
           <Plus className="w-4 h-4" />
           Nouvel article
@@ -65,7 +65,7 @@ const ArticlesAdminPage = () => {
           placeholder="Rechercher un article..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+          className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
         />
       </div>
 
@@ -104,7 +104,7 @@ const ArticlesAdminPage = () => {
                     <div className="min-w-0">
                       <p className="text-white font-medium line-clamp-1 max-w-xs">{a.title}</p>
                       {a.featured && (
-                        <span className="text-amber-500 text-xs font-medium">★ À la une</span>
+                        <span className="text-emerald-500 text-xs font-medium">★ À la une</span>
                       )}
                     </div>
                   </div>
@@ -136,7 +136,7 @@ const ArticlesAdminPage = () => {
                     <Link
                       to={`/admin/articles/${a.id}`}
                       data-testid={`edit-article-${a.id}`}
-                      className="p-2 text-amber-500 hover:bg-amber-500/10 rounded-lg transition-colors"
+                      className="p-2 text-emerald-500 hover:bg-emerald-500/10 rounded-lg transition-colors"
                       title="Modifier"
                     >
                       <Edit2 className="w-4 h-4" />

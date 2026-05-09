@@ -5,7 +5,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { Newspaper, Users, Calendar, Video, Image as ImageIcon, Plus, TrendingUp } from "lucide-react";
 
 const StatCard = ({ icon: Icon, label, value, color }) => (
-  <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-amber-500/30 transition-colors">
+  <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-emerald-500/30 transition-colors">
     <div className="flex items-center justify-between mb-4">
       <div className={`w-12 h-12 ${color} rounded-xl flex items-center justify-center`}>
         <Icon className="w-6 h-6 text-white" />
@@ -53,7 +53,7 @@ const DashboardPage = () => {
         <Link
           to="/admin/articles/new"
           data-testid="dashboard-new-article-btn"
-          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all"
+          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
         >
           <Plus className="w-4 h-4" />
           Nouvel article
@@ -61,12 +61,12 @@ const DashboardPage = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-        <StatCard icon={Newspaper} label="Articles publiés" value={stats.published} color="bg-amber-500" />
+        <StatCard icon={Newspaper} label="Articles publiés" value={stats.published} color="bg-emerald-500" />
         <StatCard icon={Users} label="Utilisateurs" value={stats.users} color="bg-blue-500" />
         <StatCard icon={Calendar} label="Programmes" value={stats.programs} color="bg-emerald-500" />
         <StatCard icon={Video} label="Vidéos" value={stats.videos} color="bg-purple-500" />
         <StatCard icon={ImageIcon} label="Fichiers médias" value={stats.files} color="bg-pink-500" />
-        <StatCard icon={Newspaper} label="Total articles" value={stats.articles} color="bg-orange-500" />
+        <StatCard icon={Newspaper} label="Total articles" value={stats.articles} color="bg-amber-500" />
       </div>
 
       <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -74,7 +74,7 @@ const DashboardPage = () => {
           <h2 className="text-white text-xl font-bold">Articles récents</h2>
           <Link
             to="/admin/articles"
-            className="text-amber-500 hover:text-amber-400 text-sm font-medium"
+            className="text-emerald-500 hover:text-emerald-400 text-sm font-medium"
           >
             Voir tout →
           </Link>

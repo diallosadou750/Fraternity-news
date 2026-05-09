@@ -40,7 +40,7 @@ const ArticlePage = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
-        <div className="w-12 h-12 border-2 border-amber-500/30 border-t-amber-500 rounded-full animate-spin" />
+        <div className="w-12 h-12 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
       </div>
     );
   }
@@ -54,7 +54,7 @@ const ArticlePage = () => {
           <h1 className="text-3xl text-white font-bold mb-4">
             Article introuvable
           </h1>
-          <Link to="/" className="text-amber-500 hover:text-amber-400">
+          <Link to="/" className="text-emerald-500 hover:text-emerald-400">
             Retour à l'accueil
           </Link>
         </div>
@@ -72,7 +72,7 @@ const ArticlePage = () => {
         <div className="max-w-4xl mx-auto px-4">
           <Link
             to="/actualites"
-            className="inline-flex items-center gap-2 text-white/60 hover:text-amber-500 mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-white/60 hover:text-emerald-500 mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Retour aux actualités
@@ -81,7 +81,7 @@ const ArticlePage = () => {
           <div className="mb-6">
             <Link
               to={`/category/${article.category_slug}`}
-              className="text-amber-500 text-sm font-semibold uppercase tracking-wide"
+              className="text-emerald-500 text-sm font-semibold uppercase tracking-wide"
             >
               {capitalize(article.category_slug)}
             </Link>
@@ -137,7 +137,7 @@ const ArticlePage = () => {
           {related.length > 0 && (
             <div className="mt-16 pt-12 border-t border-white/10">
               <h2 className="text-2xl font-bold text-white mb-8 flex items-center gap-3">
-                <span className="w-1.5 h-8 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
+                <span className="w-1.5 h-8 bg-gradient-to-b from-emerald-500 to-amber-600 rounded-full" />
                 Articles similaires
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

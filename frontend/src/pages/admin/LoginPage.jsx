@@ -31,15 +31,15 @@ const LoginPage = () => {
       className="min-h-screen bg-[#0a0a0f] flex items-center justify-center p-4"
       data-testid="admin-login-page"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-600/10 via-transparent to-orange-600/10 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/10 via-transparent to-amber-600/10 pointer-events-none" />
       <div className="w-full max-w-md relative">
         <Link to="/" className="flex items-center justify-center gap-3 mb-8">
-          <div className="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/25">
+          <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
             <span className="text-white font-black text-xl">FM</span>
           </div>
           <div>
             <h1 className="text-white font-bold text-2xl">Fraternité Médias</h1>
-            <p className="text-amber-500 text-sm font-medium -mt-1">MAMOU · 94.9 MHz</p>
+            <p className="text-emerald-500 text-sm font-medium -mt-1">MAMOU · 94.9 MHz</p>
           </div>
         </Link>
 
@@ -70,7 +70,7 @@ const LoginPage = () => {
                 placeholder="admin@fraternitemedia.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 transition-colors"
               />
             </div>
             <div className="relative">
@@ -82,14 +82,14 @@ const LoginPage = () => {
                 placeholder="Mot de passe"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 transition-colors"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
               data-testid="login-submit"
-              className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:shadow-lg hover:shadow-amber-500/25 text-white font-semibold rounded-xl transition-all disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 hover:shadow-lg hover:shadow-emerald-500/25 text-white font-semibold rounded-xl transition-all disabled:opacity-60"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -109,7 +109,7 @@ const LoginPage = () => {
 
         <Link
           to="/"
-          className="block text-center text-white/60 hover:text-amber-500 text-sm mt-6 transition-colors"
+          className="block text-center text-white/60 hover:text-emerald-500 text-sm mt-6 transition-colors"
         >
           ← Retour au site public
         </Link>

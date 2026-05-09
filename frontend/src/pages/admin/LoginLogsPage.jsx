@@ -22,7 +22,7 @@ const LoginLogsPage = () => {
     <div data-testid="admin-login-logs-page">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-          <Shield className="w-8 h-8 text-amber-500" />
+          <Shield className="w-8 h-8 text-emerald-500" />
           Journal des connexions
         </h1>
         <p className="text-white/60 mt-1">

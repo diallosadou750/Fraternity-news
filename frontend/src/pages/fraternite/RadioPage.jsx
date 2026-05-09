@@ -49,7 +49,7 @@ const RadioPage = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-4">
-              <Radio className="w-8 h-8 text-amber-500" />
+              <Radio className="w-8 h-8 text-emerald-500" />
               <h1 className="text-4xl font-bold text-white">Fraternité Médias 94.9</h1>
             </div>
             <p className="text-white/60 text-lg">
@@ -76,7 +76,7 @@ const RadioPage = () => {
                   </div>
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="flex items-center gap-3">
-                      <Radio className="w-6 h-6 text-amber-500" />
+                      <Radio className="w-6 h-6 text-emerald-500" />
                       <div>
                         <h3 className="text-white font-bold text-xl">
                           {liveProgram?.title || streams?.radio.current_show}
@@ -94,7 +94,7 @@ const RadioPage = () => {
                   <button
                     onClick={togglePlay}
                     data-testid="radio-play-btn"
-                    className="w-20 h-20 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-amber-500/30 transition-all transform hover:scale-105 mx-auto"
+                    className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-amber-600 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-emerald-500/30 transition-all transform hover:scale-105 mx-auto"
                   >
                     {loading && currentTrack?.url === streams?.radio.url ? (
                       <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -114,7 +114,7 @@ const RadioPage = () => {
 
               <div className="mt-8">
                 <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                  <span className="w-1.5 h-8 bg-gradient-to-b from-amber-500 to-orange-600 rounded-full" />
+                  <span className="w-1.5 h-8 bg-gradient-to-b from-emerald-500 to-amber-600 rounded-full" />
                   Programmes radio
                 </h2>
                 <div

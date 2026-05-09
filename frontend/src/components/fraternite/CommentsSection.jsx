@@ -41,7 +41,7 @@ const CommentsSection = ({ articleId }) => {
   return (
     <div className="mt-12 pt-8 border-t border-white/10" data-testid="comments-section">
       <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-        <MessageSquare className="w-6 h-6 text-amber-500" />
+        <MessageSquare className="w-6 h-6 text-emerald-500" />
         Commentaires ({comments.length})
       </h2>
 
@@ -51,7 +51,7 @@ const CommentsSection = ({ articleId }) => {
           placeholder="Votre nom"
           value={author}
           onChange={(e) => setAuthor(e.target.value)}
-          className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500"
+          className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500"
           maxLength={80}
         />
         <textarea
@@ -60,14 +60,14 @@ const CommentsSection = ({ articleId }) => {
           rows={3}
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-amber-500 resize-none"
+          className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 resize-none"
           maxLength={2000}
         />
         <button
           type="submit"
           disabled={loading || !author.trim() || !content.trim()}
           data-testid="comment-submit"
-          className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all disabled:opacity-60"
+          className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-amber-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all disabled:opacity-60"
         >
           <Send className="w-4 h-4" />
           Publier
@@ -78,7 +78,7 @@ const CommentsSection = ({ articleId }) => {
         {comments.map((c) => (
           <div key={c.id} className="bg-white/5 rounded-xl p-4" data-testid={`comment-${c.id}`}>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+              <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
                 {c.author.charAt(0).toUpperCase()}
               </div>
               <div>

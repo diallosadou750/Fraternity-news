@@ -57,14 +57,14 @@ const MediaAdminPage = () => {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <ImageIcon className="w-8 h-8 text-amber-500" />
+            <ImageIcon className="w-8 h-8 text-emerald-500" />
             Médiathèque
           </h1>
           <p className="text-white/60 mt-1">{files.length} fichier(s) — stockage Emergent</p>
         </div>
         <label
           data-testid="media-upload-btn"
-          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-500/25 transition-all cursor-pointer"
+          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-emerald-500 to-amber-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 transition-all cursor-pointer"
         >
           <Upload className="w-4 h-4" />
           {uploading ? "Upload..." : "Uploader"}
@@ -107,7 +107,7 @@ const MediaAdminPage = () => {
                 <div className="flex gap-1 mt-2">
                   <button
                     onClick={() => copyUrl(fullUrl)}
-                    className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 text-amber-500 hover:bg-amber-500/10 rounded-lg text-xs transition-colors"
+                    className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 text-emerald-500 hover:bg-emerald-500/10 rounded-lg text-xs transition-colors"
                   >
                     <Copy className="w-3 h-3" />
                     Copier

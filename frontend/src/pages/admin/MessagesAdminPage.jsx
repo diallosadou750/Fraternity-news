@@ -36,7 +36,7 @@ const MessagesAdminPage = () => {
     <div data-testid="admin-messages-page">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-          <Mail className="w-8 h-8 text-amber-500" />
+          <Mail className="w-8 h-8 text-emerald-500" />
           Messages des auditeurs
         </h1>
         <p className="text-white/60 mt-1">
@@ -58,14 +58,14 @@ const MessagesAdminPage = () => {
               }}
               className={`w-full text-left p-4 rounded-xl border transition-colors ${
                 selected?.id === m.id
-                  ? "bg-amber-500/10 border-amber-500"
+                  ? "bg-emerald-500/10 border-emerald-500"
                   : m.read
                   ? "bg-white/5 border-white/10 hover:bg-white/10"
-                  : "bg-amber-500/5 border-amber-500/20 hover:bg-amber-500/10"
+                  : "bg-emerald-500/5 border-emerald-500/20 hover:bg-emerald-500/10"
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                {!m.read && <span className="w-2 h-2 bg-amber-500 rounded-full" />}
+                {!m.read && <span className="w-2 h-2 bg-emerald-500 rounded-full" />}
                 <p className="text-white font-semibold text-sm flex-1 truncate">{m.name}</p>
                 <p className="text-white/40 text-xs">
                   {new Date(m.created_at).toLocaleDateString("fr-FR")}
@@ -83,7 +83,7 @@ const MessagesAdminPage = () => {
               <div className="flex flex-wrap items-center gap-3 text-white/60 text-sm mb-4 pb-4 border-b border-white/10">
                 <span className="font-medium text-white">{selected.name}</span>
                 {selected.email && (
-                  <a href={`mailto:${selected.email}`} className="hover:text-amber-500">
+                  <a href={`mailto:${selected.email}`} className="hover:text-emerald-500">
                     {selected.email}
                   </a>
                 )}
@@ -109,7 +109,7 @@ const MessagesAdminPage = () => {
                 {selected.email && (
                   <a
                     href={`mailto:${selected.email}?subject=Re: ${encodeURIComponent(selected.subject)}`}
-                    className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold rounded-xl transition-colors"
                   >
                     <Mail className="w-4 h-4" />
                     Répondre

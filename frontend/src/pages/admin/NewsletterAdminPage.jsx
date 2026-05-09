@@ -30,7 +30,7 @@ const NewsletterAdminPage = () => {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <Mail className="w-8 h-8 text-amber-500" />
+            <Mail className="w-8 h-8 text-emerald-500" />
             Newsletter
           </h1>
           <p className="text-white/60 mt-1">{items.length} abonné(s)</p>
@@ -38,7 +38,7 @@ const NewsletterAdminPage = () => {
         <button
           onClick={exportCsv}
           disabled={items.length === 0}
-          className="flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-colors disabled:opacity-50"
+          className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors disabled:opacity-50"
         >
           <Download className="w-4 h-4" />
           Exporter CSV

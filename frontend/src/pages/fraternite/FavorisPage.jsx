@@ -53,7 +53,7 @@ const FavorisPage = () => {
                   <Link to={`/article/${f.id}`} className="flex items-center gap-4 flex-1 min-w-0">
                     <img src={f.image} alt="" className="w-20 h-20 rounded-xl object-cover flex-shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-amber-500 text-xs font-semibold uppercase tracking-wide">
+                      <p className="text-emerald-500 text-xs font-semibold uppercase tracking-wide">
                         {capitalize(f.category_slug)}
                       </p>
                       <h3 className="text-white font-semibold line-clamp-2">{f.title}</h3>

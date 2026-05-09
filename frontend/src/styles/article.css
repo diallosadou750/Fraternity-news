@@ -37,11 +37,11 @@
   list-style-type: decimal;
 }
 .article-body strong {
-  color: #f59e0b;
+  color: #10b981;
   font-weight: 700;
 }
 .article-body blockquote {
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid #10b981;
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   font-style: italic;
@@ -49,17 +49,17 @@
 }
 .article-body code {
   background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
+  color: #34d399;
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
   font-size: 0.9em;
 }
 .article-body a {
-  color: #f59e0b;
+  color: #10b981;
   text-decoration: underline;
 }
 .article-body a:hover {
-  color: #fbbf24;
+  color: #34d399;
 }
 
 /* Marquee / ticker animation */
